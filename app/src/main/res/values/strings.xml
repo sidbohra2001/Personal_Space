@@ -5,6 +5,6 @@
     <string name="welcome_screen_log_in">LOG IN</string>
     <string name="welcome_screen_create_account">CREATE ACCOUNT</string>
     <string name="image_description">Image Description</string>
-    <string name="create_account">CREATE ACCOUNT</string>
-    <string name="log_in">LOGIN</string>
+    <string name="create_account"><u>CREATE ACCOUNT</u></string>
+    <string name="log_in"><u>LOGIN</u></string>
 </resources>
