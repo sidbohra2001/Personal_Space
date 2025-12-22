@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Personal_Space">
         <activity
+            android:name=".activity.login.LoginPage"
+            android:exported="false" />
+        <activity
+            android:name=".activity.createaccount.CreateAccountPage"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>

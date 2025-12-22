@@ -1,5 +1,10 @@
 <resources>
-    <string name="app_name">Personal_Space</string>
+    <string name="app_name">Personal Space</string>
     <string name="welcome_text">Welcome To</string>
     <string name="welcome_screen_app_name">PERSONAL\nSPACE</string>
+    <string name="welcome_screen_log_in">LOG IN</string>
+    <string name="welcome_screen_create_account">CREATE ACCOUNT</string>
+    <string name="image_description">Image Description</string>
+    <string name="create_account">CREATE ACCOUNT</string>
+    <string name="log_in">LOGIN</string>
 </resources>
