@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_900"
+    android:background="@color/slate_dark_background"
     tools:context=".WelcomeScreen">
 
     <LinearLayout
@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:layout_margin="16dp"
-            android:backgroundTint="@color/green_500"
+            android:backgroundTint="@color/slate_card_background"
             app:cardCornerRadius="8dp"
             app:cardElevation="4dp">
 
@@ -56,7 +56,7 @@
         android:layout_marginTop="10dp"
         android:gravity="center"
         android:text="@string/welcome_text"
-        android:textColor="@color/yellow_600"
+        android:textColor="@color/slate_text_secondary"
         android:textSize="36sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -70,7 +70,7 @@
         android:layout_marginHorizontal="20dp"
         android:gravity="center"
         android:text="@string/welcome_screen_app_name"
-        android:textColor="@color/yellow_600"
+        android:textColor="@color/slate_text_primary"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -83,17 +83,17 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="20dp"
-        android:backgroundTint="@color/green_800"
+        android:backgroundTint="@color/slate_accent_blue"
         android:paddingVertical="10dp"
         android:text="@string/welcome_screen_log_in"
-        android:textColor="@color/yellow_600"
+        android:textColor="@color/slate_text_primary"
         android:textSize="24sp"
         android:textStyle="bold"
         app:cornerRadius="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/welcome_screen_app_name"
-        app:rippleColor="@color/green_700" />
+        app:rippleColor="@color/slate_accent_teal" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/welcome_screen_create_account"
@@ -101,16 +101,16 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="20dp"
-        android:backgroundTint="@color/green_800"
+        android:backgroundTint="@color/slate_accent_blue"
         android:paddingVertical="10dp"
         android:text="@string/welcome_screen_create_account"
-        android:textColor="@color/yellow_600"
+        android:textColor="@color/slate_text_primary"
         android:textSize="24sp"
         android:textStyle="bold"
         app:cornerRadius="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/welcome_screen_log_in"
-        app:rippleColor="@color/green_700" />
+        app:rippleColor="@color/slate_accent_teal" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

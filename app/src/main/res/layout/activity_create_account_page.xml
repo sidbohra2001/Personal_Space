@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_900"
+    android:background="@color/slate_dark_background"
     tools:context=".activity.createaccount.CreateAccountPage">
 
     <com.google.android.material.textview.MaterialTextView
@@ -18,7 +18,7 @@
         android:textStyle="bold"
         android:layout_marginTop="20dp"
         android:layout_marginHorizontal="20dp"
-        android:textColor="@color/yellow_600"
+        android:textColor="@color/slate_text_primary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
