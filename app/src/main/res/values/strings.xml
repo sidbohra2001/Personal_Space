@@ -6,5 +6,12 @@
     <string name="welcome_screen_create_account">CREATE ACCOUNT</string>
     <string name="image_description">Image Description</string>
     <string name="create_account"><u>CREATE ACCOUNT</u></string>
-    <string name="log_in"><u>LOGIN</u></string>
+    <string name="log_in_underlined"><u>LOGIN</u></string>
+    <string name="log_in">LOGIN</string>
+    <string name="sign_in">SIGN IN</string>
+    <string name="enter_email_phone">Enter Your Email/Phone</string>
+    <string name="enter_password">Enter Your Password</string>
+    <string name="set_pin">Set A 4-Digit PIN</string>
+    <string name="log_in_already_logged_in">Already Logged In?\nSelect User and Enter the PIN</string>
+    <string name="log_in_not_already_logged_in">Not Logged In?\nSign In Now</string>"
 </resources>
