@@ -84,7 +84,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:backgroundTint="@color/green_700"
-                            android:gravity="center"
                             android:inputType="none"
                             android:labelFor="@+id/select_user_spinner_layout"
                             android:textColor="@color/slate_text_primary" />
@@ -106,7 +105,6 @@
                             android:id="@+id/pin_input_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="numberPassword"
                             android:maxLength="4"
                             android:textColor="@color/slate_text_primary" />
@@ -169,7 +167,6 @@
                             android:id="@+id/user_email_phone_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="text"
                             android:textColor="@color/slate_text_primary" />
 
@@ -189,7 +186,6 @@
                             android:id="@+id/user_password_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="textPassword"
                             android:textColor="@color/slate_text_primary" />
 
@@ -209,7 +205,6 @@
                             android:id="@+id/user_pin_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="numberPassword"
                             android:maxLength="4"
                             android:textColor="@color/slate_text_primary" />

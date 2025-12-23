@@ -20,4 +20,5 @@
     <string name="create_account_password_hint">Create Password</string>
     <string name="create_account_confirm_password_hint">Confirm Password</string>
     <string name="create_account_button">Create Account</string>
+    <string name="clear_all_data">Clear All Data</string>
 </resources>

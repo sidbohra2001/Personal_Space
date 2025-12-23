@@ -7,16 +7,12 @@ public class User implements Serializable {
     private String name;
     private String email;
     private String mobile;
-    private String password;
-    private String pin;
 
-    public User(String userId, String name, String email, String mobile, String password, String pin) {
+    public User(String userId, String name, String email, String mobile) {
         this.userId = userId;
         this.name = name;
         this.email = email;
         this.mobile = mobile;
-        this.password = password;
-        this.pin = pin;
     }
 
     public String getUserId() {
@@ -49,21 +45,5 @@ public class User implements Serializable {
 
     public void setMobile(String mobile) {
         this.mobile = mobile;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getPin() {
-        return pin;
-    }
-
-    public void setPin(String pin) {
-        this.pin = pin;
     }
 }
