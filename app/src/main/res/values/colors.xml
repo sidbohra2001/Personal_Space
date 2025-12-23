@@ -48,4 +48,12 @@
     <color name="cyan_700">#0097A7</color>
     <color name="cyan_800">#00838F</color>
     <color name="cyan_900">#006064</color>
+
+    <!-- Modern Dark Slate Theme Colors -->
+    <color name="slate_dark_background">#1A202C</color>  <!-- Deep, dark blue-gray -->
+    <color name="slate_card_background">#2D3748</color>  <!-- Slightly lighter for cards -->
+    <color name="slate_text_primary">#E2E8F0</color>    <!-- Soft off-white for main text -->
+    <color name="slate_text_secondary">#A0AEC0</color>   <!-- Lighter gray for hints/secondary text -->
+    <color name="slate_accent_blue">#3182CE</color>      <!-- A vibrant, modern blue for buttons -->
+    <color name="slate_accent_teal">#319795</color>
 </resources>
