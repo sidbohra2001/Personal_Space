@@ -10,7 +10,7 @@ import com.google.android.material.button.MaterialButton;
 public class ButtonAnimations {
     public static void animateButtonClick(View view) {
         Context context = view.getContext();
-        if(view instanceof MaterialButton button) {
+        if (view instanceof MaterialButton button) {
             AnimatorSet animate = new AnimatorSet();
             AnimatorSet zoomOutButton = scaleButton(button, 0.9f, 0.9f);
             AnimatorSet zoomInButton = scaleButton(button, 1f, 1f);

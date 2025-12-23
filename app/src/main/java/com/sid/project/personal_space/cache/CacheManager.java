@@ -14,6 +14,7 @@ public class CacheManager {
 
     /**
      * Constructor for CacheManager.
+     *
      * @param context The application context.
      */
     public CacheManager(Context context) {
@@ -26,9 +27,10 @@ public class CacheManager {
 
     /**
      * Saves an object to the cache. The object will be converted to a JSON string.
-     * @param key The key with which to associate the object.
+     *
+     * @param key   The key with which to associate the object.
      * @param value The value to be stored.
-     * @param <T> The type of the object.
+     * @param <T>   The type of the object.
      */
     public <T> void saveData(String key, T value) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
@@ -38,11 +40,13 @@ public class CacheManager {
 
     /**
      * Retrieves an object from the cache for a given key.
-     * @param key The key of the object to retrieve.
+     *
+     * @param key      The key of the object to retrieve.
      * @param classOfT The class of the object to be returned (e.g., User.class).
-     * @param <T> The type of the object.
+     * @param <T>      The type of the object.
      * @return The retrieved object, or null if not found or if an error occurs.
-     */    public <T> T getData(String key, Class<T> classOfT) {
+     */
+    public <T> T getData(String key, Class<T> classOfT) {
         String jsonString = sharedPreferences.getString(key, null);
         if (null == jsonString) return null;
         return gson.fromJson(jsonString, classOfT);
@@ -50,9 +54,10 @@ public class CacheManager {
 
     /**
      * Retrieves a list of objects from the cache.
-     * @param key The key of the list to retrieve.
+     *
+     * @param key     The key of the list to retrieve.
      * @param typeOfT The type token for the list (e.g., new TypeToken<List<User>>(){}.getType()).
-     * @param <T> The generic type of the list.
+     * @param <T>     The generic type of the list.
      * @return The retrieved list of objects, or null if not found.
      */
     public <T> T getData(String key, Type typeOfT) {
@@ -63,6 +68,7 @@ public class CacheManager {
 
     /**
      * Clears a specific key-value pair from the cache.
+     *
      * @param key The key to remove.
      */
     public void clearData(String key) {

@@ -2,6 +2,7 @@ package com.sid.project.personal_space;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,10 +14,12 @@ import com.google.android.material.button.MaterialButton;
 import com.sid.project.personal_space.activity.createaccount.CreateAccountPage;
 import com.sid.project.personal_space.activity.login.LoginPage;
 import com.sid.project.personal_space.animate.ButtonAnimations;
+import com.sid.project.personal_space.cache.CacheManager;
 
 public class WelcomeScreen extends AppCompatActivity {
 
-    private MaterialButton logInButton, createAccountButton;
+    private MaterialButton logInButton, createAccountButton, clearAllDataButton;
+    private CacheManager cacheManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +32,7 @@ public class WelcomeScreen extends AppCompatActivity {
             return insets;
         });
 
-        initializeViews();
+        initializeResources();
         assignListeners();
     }
 
@@ -62,9 +65,12 @@ public class WelcomeScreen extends AppCompatActivity {
 
     // ================================================ USER DEFINED METHODS =========================================================
 
-    private void initializeViews() {
+    private void initializeResources() {
+        cacheManager = new CacheManager(this);
+
         logInButton = findViewById(R.id.welcome_screen_log_in);
         createAccountButton = findViewById(R.id.welcome_screen_create_account);
+        clearAllDataButton = findViewById(R.id.clear_all_data_button);
     }
 
     private void assignListeners() {
@@ -77,6 +83,10 @@ public class WelcomeScreen extends AppCompatActivity {
             ButtonAnimations.animateButtonClick(v);
             Intent intent = new Intent(this, CreateAccountPage.class);
             startActivity(intent);
+        });
+        clearAllDataButton.setOnClickListener(v -> {
+            cacheManager.clearAll();
+            Toast.makeText(this, "All data cleared", Toast.LENGTH_SHORT).show();
         });
     }
 }

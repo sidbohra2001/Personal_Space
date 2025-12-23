@@ -66,7 +66,6 @@
                             android:id="@+id/username_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="text"
                             android:textColor="@color/slate_text_primary" />
 
@@ -85,7 +84,6 @@
                             android:id="@+id/email_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="textEmailAddress"
                             android:textColor="@color/slate_text_primary" />
 
@@ -104,7 +102,6 @@
                             android:id="@+id/mobile_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="phone"
                             android:textColor="@color/slate_text_primary" />
 
@@ -124,7 +121,6 @@
                             android:id="@+id/password_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="textPassword"
                             android:textColor="@color/slate_text_primary" />
 
@@ -144,7 +140,6 @@
                             android:id="@+id/confirm_password_edit_text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
                             android:inputType="textPassword"
                             android:textColor="@color/slate_text_primary" />
 
