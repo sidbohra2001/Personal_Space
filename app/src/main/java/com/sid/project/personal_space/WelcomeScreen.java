@@ -76,7 +76,7 @@ public class WelcomeScreen extends AppCompatActivity {
         createAccountButton.setOnClickListener(v -> {
             ButtonAnimations.animateButtonClick(v);
             Intent intent = new Intent(this, CreateAccountPage.class);
-//            startActivity(intent);
+            startActivity(intent);
         });
     }
 }
