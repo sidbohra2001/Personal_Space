@@ -70,20 +70,19 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/select_user_spinner_layout"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        style="@style/Widget.App.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:hint="Select User"
                         android:textColorHint="@color/slate_text_primary"
-                        app:boxStrokeColor="@color/slate_accent_blue"
+                        app:endIconTint="@color/slate_text_secondary"
                         app:hintTextColor="@color/slate_text_secondary">
 
                         <AutoCompleteTextView
                             android:id="@+id/select_user_spinner"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:backgroundTint="@color/green_700"
                             android:inputType="none"
                             android:labelFor="@+id/select_user_spinner_layout"
                             android:textColor="@color/slate_text_primary" />
@@ -92,14 +91,15 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/pin_input_layout"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.App.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:hint="Enter PIN"
                         android:textColorHint="@color/slate_text_primary"
                         app:hintTextColor="@color/slate_text_primary"
-                        app:passwordToggleEnabled="true">
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/pin_input_edit_text"
@@ -155,7 +155,7 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.App.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -173,14 +173,15 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.App.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:hint="@string/enter_password"
                         android:textColorHint="@color/slate_text_primary"
                         app:hintTextColor="@color/slate_text_primary"
-                        app:passwordToggleEnabled="true">
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/user_password_edit_text"
@@ -192,14 +193,15 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.App.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:hint="@string/set_pin"
                         android:textColorHint="@color/slate_text_primary"
                         app:hintTextColor="@color/slate_text_primary"
-                        app:passwordToggleEnabled="true">
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/user_pin_edit_text"

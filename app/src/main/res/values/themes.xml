@@ -13,12 +13,12 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
     </style>
-    <!-- ... Your base application theme is here ... -->
 
-    <!-- Custom Style for Outlined Exposed Dropdown Menu -->
-    <style name="Widget.App.ExposedDropdownMenu"
-        parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxStrokeColor">@color/slate_accent_blue</item>
-        <item name="hintTextColor">@color/slate_text_secondary</item>
+    <style name="Widget.App.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/text_input_layout_stroke_color</item>
+    </style>
+
+    <style name="Widget.App.ExposedDropdownMenu" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxStrokeColor">@color/text_input_layout_stroke_color</item>
     </style>
 </resources>
