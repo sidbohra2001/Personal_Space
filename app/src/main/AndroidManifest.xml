@@ -18,6 +18,12 @@
             android:name=".activity.createaccount.CreateAccountPage"
             android:exported="false" />
         <activity
+            android:name=".activity.vault.CreateVaultDocument"
+            android:exported="false" />
+        <activity
+            android:name=".activity.dashboard.UserDashboard"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>
