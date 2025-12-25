@@ -2,6 +2,7 @@ package com.sid.project.personal_space.activity.dashboard;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +23,7 @@ import com.sid.project.personal_space.fragment.VaultFragment;
 public class UserDashboard extends AppCompatActivity {
 
     private BottomNavigationView bottomNavigationView;
-    private FloatingActionButton fabAddEntry;
+    private FloatingActionButton fabAddEntry, fabFilter, fabSort;
     private User user;
 
     @Override
@@ -50,6 +51,8 @@ public class UserDashboard extends AppCompatActivity {
     private void initializeViews() {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         fabAddEntry = findViewById(R.id.fab_add_entry);
+        fabFilter = findViewById(R.id.fab_filter);
+        fabSort = findViewById(R.id.fab_sort);
     }
 
     private void activityListeners() {
@@ -58,13 +61,19 @@ public class UserDashboard extends AppCompatActivity {
             int itemId = item.getItemId();
             if (itemId == R.id.navigation_vault) {
                 selectedFragment = new VaultFragment();
-                fabAddEntry.show();
+                fabAddEntry.setVisibility(View.VISIBLE);
+                fabFilter.setVisibility(View.VISIBLE);
+                fabSort.setVisibility(View.VISIBLE);
             } else if (itemId == R.id.navigation_profile) {
                 selectedFragment = ProfileFragment.newInstance(user);
-                fabAddEntry.hide();
+                fabAddEntry.setVisibility(View.GONE);
+                fabFilter.setVisibility(View.GONE);
+                fabSort.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
                 selectedFragment = new SettingsFragment();
-                fabAddEntry.hide();
+                fabAddEntry.setVisibility(View.GONE);
+                fabFilter.setVisibility(View.GONE);
+                fabSort.setVisibility(View.GONE);
             }
 
             if (selectedFragment != null) {
