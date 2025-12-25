@@ -82,6 +82,7 @@
                             android:id="@+id/select_user_spinner"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:backgroundTint="@color/slate_card_background"
                             android:inputType="none"
                             android:labelFor="@+id/select_user_spinner_layout"
                             android:textColor="@color/slate_text_primary" />

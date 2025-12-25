@@ -1,66 +1,86 @@
 package com.sid.project.personal_space.fragment;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.sid.project.personal_space.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link VaultFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.sid.project.personal_space.R;
+import com.sid.project.personal_space.adapter.VaultAdapter;
+import com.sid.project.personal_space.cache.CacheManager;
+import com.sid.project.personal_space.model.User;
+import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.utility.CryptoUtility;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class VaultFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private RecyclerView vaultRecyclerView;
+    private CacheManager cacheManager;
+    private User currentUser;
 
     public VaultFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment VaultFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static VaultFragment newInstance(String param1, String param2) {
-        VaultFragment fragment = new VaultFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+        if (getActivity() != null) {
+            cacheManager = new CacheManager(getActivity());
+            currentUser = (User) getActivity().getIntent().getSerializableExtra("user");
         }
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_vault, container, false);
+        View view = inflater.inflate(R.layout.fragment_vault, container, false);
+        vaultRecyclerView = view.findViewById(R.id.vault_recycler_view);
+        vaultRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        return view;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        loadVaultDocuments();
+    }
+
+    private void loadVaultDocuments() {
+        List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
+        if (encryptedDocs == null) {
+            return; // No documents to show
+        }
+
+        List<VaultDocument> userDocuments = new ArrayList<>();
+        Gson gson = new Gson();
+
+        for (String encryptedDoc : encryptedDocs) {
+            try {
+                String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
+                VaultDocument document = gson.fromJson(jsonDoc, VaultDocument.class);
+                if (document.getUserId().equals(currentUser.getUserId())) {
+                    userDocuments.add(document);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                // Handle decryption error, maybe skip this document
+            }
+        }
+
+        VaultAdapter adapter = new VaultAdapter(userDocuments);
+        vaultRecyclerView.setAdapter(adapter);
     }
 }

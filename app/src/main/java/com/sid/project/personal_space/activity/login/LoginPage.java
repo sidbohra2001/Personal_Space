@@ -1,5 +1,6 @@
 package com.sid.project.personal_space.activity.login;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,6 +20,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.gson.reflect.TypeToken;
 import com.sid.project.personal_space.R;
+import com.sid.project.personal_space.activity.dashboard.UserDashboard;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.UserPassword;
@@ -45,7 +48,7 @@ public class LoginPage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login_page);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.login_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
@@ -71,25 +74,33 @@ public class LoginPage extends AppCompatActivity {
 
     private void loadAndPrepareData() {
         // Load caches
-        userCache = cacheManager.getData("user_data", new TypeToken<List<User>>() {
-        }.getType());
-        userPasswordsCache = cacheManager.getData("user_password_data", new TypeToken<List<UserPassword>>() {
-        }.getType());
-        userPinCache = cacheManager.getData("user_pin_data", new TypeToken<Map<String, String>>() {
-        }.getType());
+        userCache = cacheManager.getData("user_data", new TypeToken<List<User>>() {}.getType());
+        userPasswordsCache = cacheManager.getData("user_password_data", new TypeToken<List<UserPassword>>() {}.getType());
+        userPinCache = cacheManager.getData("user_pin_data", new TypeToken<Map<String, String>>() {}.getType());
 
         if (userCache == null) userCache = new ArrayList<>();
         if (userPasswordsCache == null) userPasswordsCache = new ArrayList<>();
-        if (userPinCache == null) {
+        if (userPinCache == null || userPinCache.isEmpty()) {
             userPinCache = new HashMap<>();
             loginPinCard.setVisibility(View.GONE);
         }
 
         // Populate spinner
         List<String> userNames = new ArrayList<>();
-        for (User user : userCache) {
-            userNames.add(user.getName());
+        if (userPinCache != null) {
+            for (User user : userCache) {
+                if (userPinCache.containsKey(user.getUserId())) {
+                    userNames.add(user.getName());
+                }
+            }
         }
+
+        if (userNames.isEmpty()) {
+            loginPinCard.setVisibility(View.GONE);
+        } else {
+            loginPinCard.setVisibility(View.VISIBLE);
+        }
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, userNames);
         selectUserSpinner.setAdapter(adapter);
     }
@@ -130,7 +141,10 @@ public class LoginPage extends AppCompatActivity {
 
         if (storedHashedPin != null && storedHashedPin.equals(enteredHashedPin)) {
             Toast.makeText(this, "Login Successful!", Toast.LENGTH_SHORT).show();
-            // TODO: Navigate to user dashboard screen
+            Intent intent = new Intent(this, UserDashboard.class);
+            intent.putExtra("user", selectedUser);
+            startActivity(intent);
+            finish();
         } else {
             pinInputEditText.setError("Incorrect PIN");
         }
@@ -150,13 +164,7 @@ public class LoginPage extends AppCompatActivity {
             return;
         }
 
-        User targetUser = null;
-        for (User user : userCache) {
-            if (user.getEmail().equalsIgnoreCase(emailOrPhone) || user.getMobile().equalsIgnoreCase(emailOrPhone)) {
-                targetUser = user;
-                break;
-            }
-        }
+        User targetUser = userCache.stream().filter(user -> user.getEmail().equalsIgnoreCase(emailOrPhone) || user.getMobile().equalsIgnoreCase(emailOrPhone)).findFirst().orElse(null);
 
         if (targetUser == null) {
             userEmailPhoneEditText.setError("User with this email not found");
@@ -174,16 +182,33 @@ public class LoginPage extends AppCompatActivity {
         String enteredHashedPassword = PasswordUtility.hashPassword(password);
 
         if (userPassword != null && userPassword.getPassword().equals(enteredHashedPassword)) {
-            // Password is correct, now set the PIN
-            String hashedPin = PasswordUtility.hashPassword(pin);
-            userPinCache.put(targetUser.getUserId(), hashedPin);
-            cacheManager.saveData("user_pin_data", userPinCache);
-
-            Toast.makeText(this, "Sign in successful, PIN has been set!", Toast.LENGTH_LONG).show();
-
-            // TODO: Navigate to user dashboard screen
+            if (userPinCache.containsKey(targetUser.getUserId())) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.update_pin_title)
+                        .setMessage(R.string.update_pin_message)
+                        .setPositiveButton(R.string.yes, (dialog, which) -> {
+                            updatePin(targetUser, pin);
+                        })
+                        .setNegativeButton(R.string.no, null)
+                        .show();
+            } else {
+                updatePin(targetUser, pin);
+            }
         } else {
             userPasswordEditText.setError("Incorrect password");
         }
+    }
+
+    private void updatePin(User user, String pin) {
+        String hashedPin = PasswordUtility.hashPassword(pin);
+        userPinCache.put(user.getUserId(), hashedPin);
+        cacheManager.saveData("user_pin_data", userPinCache);
+
+        Toast.makeText(this, R.string.pin_updated_success, Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, UserDashboard.class);
+        intent.putExtra("user", user);
+        startActivity(intent);
+        finish();
     }
 }
