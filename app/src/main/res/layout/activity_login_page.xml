@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/login_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/slate_dark_background"
@@ -74,10 +74,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:hint="Select User"
-                        android:textColorHint="@color/slate_text_primary"
-                        app:endIconTint="@color/slate_text_secondary"
-                        app:hintTextColor="@color/slate_text_secondary">
+                        android:hint="@string/select_user"
+                        android:textColorHint="@color/slate_text_secondary"
+                        app:endIconTint="@color/slate_text_secondary">
 
                         <AutoCompleteTextView
                             android:id="@+id/select_user_spinner"
@@ -95,9 +94,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:hint="Enter PIN"
-                        android:textColorHint="@color/slate_text_primary"
-                        app:hintTextColor="@color/slate_text_primary"
+                        android:hint="@string/enter_pin"
+                        android:textColorHint="@color/slate_text_secondary"
                         app:passwordToggleEnabled="true"
                         app:passwordToggleTint="@color/slate_text_secondary">
 
@@ -160,8 +158,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:hint="@string/enter_email_phone"
-                        android:textColorHint="@color/slate_text_primary"
-                        app:hintTextColor="@color/slate_text_primary">
+                        android:textColorHint="@color/slate_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/user_email_phone_edit_text"
@@ -178,8 +175,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:hint="@string/enter_password"
-                        android:textColorHint="@color/slate_text_primary"
-                        app:hintTextColor="@color/slate_text_primary"
+                        android:textColorHint="@color/slate_text_secondary"
                         app:passwordToggleEnabled="true"
                         app:passwordToggleTint="@color/slate_text_secondary">
 
@@ -198,8 +194,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:hint="@string/set_pin"
-                        android:textColorHint="@color/slate_text_primary"
-                        app:hintTextColor="@color/slate_text_primary"
+                        android:textColorHint="@color/slate_text_secondary"
                         app:passwordToggleEnabled="true"
                         app:passwordToggleTint="@color/slate_text_secondary">
 
