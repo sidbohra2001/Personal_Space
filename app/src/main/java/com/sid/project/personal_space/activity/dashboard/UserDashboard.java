@@ -23,7 +23,7 @@ import com.sid.project.personal_space.fragment.VaultFragment;
 public class UserDashboard extends AppCompatActivity {
 
     private BottomNavigationView bottomNavigationView;
-    private FloatingActionButton fabAddEntry, fabFilter, fabSort;
+    private FloatingActionButton fabAddEntry;
     private User user;
 
     @Override
@@ -51,8 +51,6 @@ public class UserDashboard extends AppCompatActivity {
     private void initializeViews() {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         fabAddEntry = findViewById(R.id.fab_add_entry);
-        fabFilter = findViewById(R.id.fab_filter);
-        fabSort = findViewById(R.id.fab_sort);
     }
 
     private void activityListeners() {
@@ -62,18 +60,12 @@ public class UserDashboard extends AppCompatActivity {
             if (itemId == R.id.navigation_vault) {
                 selectedFragment = new VaultFragment();
                 fabAddEntry.setVisibility(View.VISIBLE);
-                fabFilter.setVisibility(View.VISIBLE);
-                fabSort.setVisibility(View.VISIBLE);
             } else if (itemId == R.id.navigation_profile) {
                 selectedFragment = ProfileFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.GONE);
-                fabFilter.setVisibility(View.GONE);
-                fabSort.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
                 selectedFragment = new SettingsFragment();
                 fabAddEntry.setVisibility(View.GONE);
-                fabFilter.setVisibility(View.GONE);
-                fabSort.setVisibility(View.GONE);
             }
 
             if (selectedFragment != null) {

@@ -1,5 +1,7 @@
 package com.sid.project.personal_space.adapter;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,6 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.sid.project.personal_space.R;
+import com.sid.project.personal_space.activity.vault.ViewVaultDocument;
+import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
 
 import java.text.SimpleDateFormat;
@@ -18,9 +22,11 @@ import java.util.Locale;
 public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHolder> {
 
     private final List<VaultDocument> documents;
+    private final User currentUser;
 
-    public VaultAdapter(List<VaultDocument> documents) {
+    public VaultAdapter(List<VaultDocument> documents, User currentUser) {
         this.documents = documents;
+        this.currentUser = currentUser;
     }
 
     @NonNull
@@ -40,7 +46,11 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
         return documents.size();
     }
 
-    static class VaultViewHolder extends RecyclerView.ViewHolder {
+    public List<VaultDocument> getDocuments() {
+        return documents;
+    }
+
+    class VaultViewHolder extends RecyclerView.ViewHolder {
         private final TextView titleTextView;
         private final TextView categoryTextView;
         private final TextView lastModifiedTextView;
@@ -50,6 +60,17 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
             titleTextView = itemView.findViewById(R.id.document_title);
             categoryTextView = itemView.findViewById(R.id.document_category);
             lastModifiedTextView = itemView.findViewById(R.id.document_last_modified);
+
+            itemView.setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    Context context = itemView.getContext();
+                    Intent intent = new Intent(context, ViewVaultDocument.class);
+                    intent.putExtra("document", documents.get(position));
+                    intent.putExtra("user", currentUser);
+                    context.startActivity(intent);
+                }
+            });
         }
 
         public void bind(VaultDocument document) {

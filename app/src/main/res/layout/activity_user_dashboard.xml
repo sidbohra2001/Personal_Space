@@ -39,22 +39,4 @@
         app:layout_constraintBottom_toTopOf="@+id/bottom_navigation"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_filter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:src="@drawable/ic_filter"
-        app:layout_constraintBottom_toTopOf="@+id/fab_add_entry"
-        app:layout_constraintEnd_toEndOf="@+id/fab_add_entry" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_sort"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:src="@drawable/ic_sort"
-        app:layout_constraintBottom_toTopOf="@+id/fab_filter"
-        app:layout_constraintEnd_toEndOf="@+id/fab_filter" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
