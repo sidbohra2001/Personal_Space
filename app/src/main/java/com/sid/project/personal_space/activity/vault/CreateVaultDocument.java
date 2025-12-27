@@ -2,11 +2,13 @@ package com.sid.project.personal_space.activity.vault;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputFilter;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -31,15 +33,17 @@ import com.sid.project.personal_space.utility.CryptoUtility;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public class CreateVaultDocument extends AppCompatActivity {
 
     private TextInputEditText titleEditText;
     private AutoCompleteTextView categorySpinner;
-    private MaterialButton addCategoryButton, addPairButton, removePairButton, resetButton, saveButton;
+    private MaterialButton addPairButton, resetButton, saveButton;
     private LinearLayout keyValuePairContainer;
     private User currentUser;
     private CacheManager cacheManager;
@@ -61,7 +65,6 @@ public class CreateVaultDocument extends AppCompatActivity {
         initializeViews();
         setupCategorySpinner();
         addPairButton.setOnClickListener(v -> addKeyValuePairView(null, null));
-        removePairButton.setOnClickListener(v -> removeLastKeyValuePair());
         resetButton.setOnClickListener(v -> showResetConfirmationDialog());
         saveButton.setOnClickListener(v -> saveDocument());
     }
@@ -69,23 +72,48 @@ public class CreateVaultDocument extends AppCompatActivity {
     private void initializeViews() {
         titleEditText = findViewById(R.id.title_edit_text);
         categorySpinner = findViewById(R.id.category_spinner);
-        addCategoryButton = findViewById(R.id.add_category_button);
         keyValuePairContainer = findViewById(R.id.key_value_pairs_container);
         addPairButton = findViewById(R.id.add_pair_button);
-        removePairButton = findViewById(R.id.remove_pair_button);
         resetButton = findViewById(R.id.reset_button);
         saveButton = findViewById(R.id.save_button);
     }
 
     private void setupCategorySpinner() {
-        // TODO: Fetch categories from user's vault documents
-        List<String> categories = new ArrayList<>();
-        categories.add("Social Media");
-        categories.add("Bank");
-        categories.add("Work");
+        // Use a Set to store unique categories, preventing duplicates
+        Set<String> categories = new HashSet<>();
+        categories.add("SOCIAL MEDIA");
+        categories.add("BANK");
+        categories.add("PERSONAL");
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, categories);
+        // Get existing encrypted documents from cache
+        List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
+
+        if (encryptedDocs != null && currentUser != null) {
+            Gson gson = new Gson();
+            for (String encryptedDoc : encryptedDocs) {
+                try {
+                    // Decrypt each document
+                    String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
+                    VaultDocument document = gson.fromJson(jsonDoc, VaultDocument.class);
+
+                    // Check if the document belongs to the current user and has a category
+                    if (document.getUserId().equals(currentUser.getUserId()) && document.getCategory() != null && !document.getCategory().isEmpty()) {
+                        categories.add(document.getCategory().toUpperCase());
+                    }
+                } catch (Exception e) {
+                    // Decryption will fail for other users' documents, which is expected.
+                    // We can safely ignore these errors.
+                    e.printStackTrace();
+                }
+            }
+        }
+
+        // Create an adapter and set it on the spinner
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, new ArrayList<>(categories));
         categorySpinner.setAdapter(adapter);
+
+        // Enforce uppercase input for new categories
+        categorySpinner.setFilters(new InputFilter[]{new InputFilter.AllCaps()});
     }
 
     private void addKeyValuePairView(String key, String value) {
@@ -94,6 +122,14 @@ public class CreateVaultDocument extends AppCompatActivity {
 
         TextInputEditText keyEditText = view.findViewById(R.id.key_edit_text);
         TextInputEditText valueEditText = view.findViewById(R.id.value_edit_text);
+        ImageButton removePairButton = view.findViewById(R.id.remove_pair_button);
+
+        removePairButton.setOnClickListener(v -> {
+            keyValuePairContainer.removeView(view);
+            if (keyValuePairContainer.getChildCount() == 0) {
+                addKeyValuePairView(null, null);
+            }
+        });
 
         if (key != null) {
             keyEditText.setText(key);
@@ -103,12 +139,6 @@ public class CreateVaultDocument extends AppCompatActivity {
         }
 
         keyValuePairContainer.addView(view);
-    }
-
-    private void removeLastKeyValuePair() {
-        if (keyValuePairContainer.getChildCount() > 1) {
-            keyValuePairContainer.removeViewAt(keyValuePairContainer.getChildCount() - 1);
-        }
     }
 
     private void showResetConfirmationDialog() {
@@ -166,7 +196,7 @@ public class CreateVaultDocument extends AppCompatActivity {
         String docId = "DOC_" + UUID.randomUUID().toString();
         Date now = new Date();
 
-        VaultDocument document = new VaultDocument(docId, currentUser.getUserId(), title, category, data, now, now);
+        VaultDocument document = new VaultDocument(docId, currentUser.getUserId(), title, category.toUpperCase(), data, now, now);
 
         try {
             String jsonDocument = new Gson().toJson(document);
