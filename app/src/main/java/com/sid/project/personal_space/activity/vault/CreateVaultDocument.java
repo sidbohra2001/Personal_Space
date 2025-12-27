@@ -196,7 +196,7 @@ public class CreateVaultDocument extends AppCompatActivity {
         String docId = "DOC_" + UUID.randomUUID().toString();
         Date now = new Date();
 
-        VaultDocument document = new VaultDocument(docId, currentUser.getUserId(), title, category.toUpperCase(), data, now, now);
+        VaultDocument document = new VaultDocument(docId, currentUser.getUserId(), title, category.toUpperCase(), data, now);
 
         try {
             String jsonDocument = new Gson().toJson(document);

@@ -91,7 +91,7 @@ public class VaultFragment extends Fragment {
             try {
                 String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
                 VaultDocument document = gson.fromJson(jsonDoc, VaultDocument.class);
-                if (document.getUserId().equals(currentUser.getUserId())) {
+                if (document != null && document.getUserId().equals(currentUser.getUserId())) {
                     allUserDocuments.add(document);
                 }
             } catch (Exception e) {

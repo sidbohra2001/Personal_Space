@@ -101,7 +101,7 @@ public class ViewVaultDocument extends AppCompatActivity {
             try {
                 String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
                 VaultDocument doc = gson.fromJson(jsonDoc, VaultDocument.class);
-                if (doc.getDocId().equals(document.getDocId())) {
+                if (doc != null && doc.getDocId().equals(document.getDocId())) {
                     document = doc;
                     populateUi();
                     return;
@@ -150,7 +150,7 @@ public class ViewVaultDocument extends AppCompatActivity {
                 try {
                     String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
                     VaultDocument doc = new Gson().fromJson(jsonDoc, VaultDocument.class);
-                    return doc.getDocId().equals(document.getDocId());
+                    return doc != null && doc.getDocId().equals(document.getDocId());
                 } catch (Exception e) {
                     e.printStackTrace();
                     return false;

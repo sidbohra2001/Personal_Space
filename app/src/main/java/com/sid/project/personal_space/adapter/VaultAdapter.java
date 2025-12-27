@@ -78,8 +78,8 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
             categoryTextView.setText(document.getCategory());
 
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
-            String formattedDate = sdf.format(document.getDateOfUpdate());
-            lastModifiedTextView.setText(formattedDate);
+            String formattedDate = sdf.format(document.getDateOfModification());
+            lastModifiedTextView.setText(String.format("Modified: %s", formattedDate));
         }
     }
 }

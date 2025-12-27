@@ -11,16 +11,16 @@ public class VaultDocument implements Serializable {
     private String category;
     private Map<String, String> data;
     private Date dateOfCreation;
-    private Date dateOfUpdate;
+    private Date dateOfModification;
 
-    public VaultDocument(String docId, String userId, String title, String category, Map<String, String> data, Date dateOfCreation, Date dateOfUpdate) {
+    public VaultDocument(String docId, String userId, String title, String category, Map<String, String> data, Date dateOfCreation) {
         this.docId = docId;
         this.userId = userId;
         this.title = title;
         this.category = category;
         this.data = data;
         this.dateOfCreation = dateOfCreation;
-        this.dateOfUpdate = dateOfUpdate;
+        this.dateOfModification = dateOfCreation; // Initially same as creation date
     }
 
     public String getDocId() {
@@ -64,6 +64,10 @@ public class VaultDocument implements Serializable {
     }
 
     public Date getDateOfCreation() {
+        // This is a safeguard. In a properly formed document, this should never be null.
+        if (dateOfCreation == null) {
+            return new Date();
+        }
         return dateOfCreation;
     }
 
@@ -71,11 +75,16 @@ public class VaultDocument implements Serializable {
         this.dateOfCreation = dateOfCreation;
     }
 
-    public Date getDateOfUpdate() {
-        return dateOfUpdate;
+    public Date getDateOfModification() {
+        if (dateOfModification != null) {
+            return dateOfModification;
+        }
+        // Fallback to creation date for older documents.
+        // The getter for dateOfCreation is already null-safe.
+        return getDateOfCreation();
     }
 
-    public void setDateOfUpdate(Date dateOfUpdate) {
-        this.dateOfUpdate = dateOfUpdate;
+    public void setDateOfModification(Date dateOfModification) {
+        this.dateOfModification = dateOfModification;
     }
 }

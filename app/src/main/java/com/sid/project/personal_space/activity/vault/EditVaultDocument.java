@@ -190,7 +190,7 @@ public class EditVaultDocument extends AppCompatActivity {
         documentToEdit.setTitle(title);
         documentToEdit.setCategory(category.toUpperCase());
         documentToEdit.setData(finalData);
-        documentToEdit.setDateOfUpdate(new Date());
+        documentToEdit.setDateOfModification(new Date());
 
         try {
             String jsonDocument = new Gson().toJson(documentToEdit);
