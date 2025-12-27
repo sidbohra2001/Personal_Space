@@ -1,18 +1,21 @@
 package com.sid.project.personal_space.model;
 
 import java.io.Serializable;
+import java.util.Date;
 
 public class User implements Serializable {
     private String userId;
     private String name;
     private String email;
     private String mobile;
+    private Date dob;
 
-    public User(String userId, String name, String email, String mobile) {
+    public User(String userId, String name, String email, String mobile, Date dob) {
         this.userId = userId;
         this.name = name;
         this.email = email;
         this.mobile = mobile;
+        this.dob = dob;
     }
 
     public String getUserId() {
@@ -45,5 +48,13 @@ public class User implements Serializable {
 
     public void setMobile(String mobile) {
         this.mobile = mobile;
+    }
+
+    public Date getDob() {
+        return dob;
+    }
+
+    public void setDob(Date dob) {
+        this.dob = dob;
     }
 }

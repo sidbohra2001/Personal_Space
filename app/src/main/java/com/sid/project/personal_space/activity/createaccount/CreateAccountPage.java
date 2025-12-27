@@ -1,6 +1,7 @@
 package com.sid.project.personal_space.activity.createaccount;
 
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -22,15 +23,19 @@ import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.UserPassword;
 import com.sid.project.personal_space.utility.PasswordUtility;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 public class CreateAccountPage extends AppCompatActivity {
 
-    private TextInputEditText usernameEditText, emailEditText, mobileEditText, passwordEditText, confirmPasswordEditText;
+    private TextInputEditText usernameEditText, emailEditText, mobileEditText, dobEditText, passwordEditText, confirmPasswordEditText;
     private MaterialButton createAccountButton;
     private CacheManager cacheManager;
+    private Calendar selectedDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,16 +61,36 @@ public class CreateAccountPage extends AppCompatActivity {
         usernameEditText = findViewById(R.id.username_edit_text);
         emailEditText = findViewById(R.id.email_edit_text);
         mobileEditText = findViewById(R.id.mobile_edit_text);
+        dobEditText = findViewById(R.id.dob_edit_text);
         passwordEditText = findViewById(R.id.password_edit_text);
         confirmPasswordEditText = findViewById(R.id.confirm_password_edit_text);
         createAccountButton = findViewById(R.id.create_account_button);
     }
 
     private void activityListeners() {
+        dobEditText.setOnClickListener(v -> {
+            final Calendar calendar = Calendar.getInstance();
+            int year = calendar.get(Calendar.YEAR);
+            int month = calendar.get(Calendar.MONTH);
+            int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+            DatePickerDialog datePickerDialog = new DatePickerDialog(
+                    CreateAccountPage.this,
+                    (view, year1, monthOfYear, dayOfMonth) -> {
+                        selectedDate = Calendar.getInstance();
+                        selectedDate.set(year1, monthOfYear, dayOfMonth);
+                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                        dobEditText.setText(sdf.format(selectedDate.getTime()));
+                    },
+                    year, month, day);
+            datePickerDialog.show();
+        });
+
         createAccountButton.setOnClickListener(v -> {
             String username = usernameEditText.getText().toString().trim();
             String email = emailEditText.getText().toString().trim();
             String mobile = mobileEditText.getText().toString().trim();
+            String dob = dobEditText.getText().toString().trim();
             String password = passwordEditText.getText().toString();
             String confirmPassword = confirmPasswordEditText.getText().toString();
 
@@ -84,6 +109,12 @@ public class CreateAccountPage extends AppCompatActivity {
             if (TextUtils.isEmpty(mobile)) {
                 mobileEditText.setError("Mobile number is required");
                 mobileEditText.requestFocus();
+                return;
+            }
+
+            if (TextUtils.isEmpty(dob)) {
+                dobEditText.setError("Date of Birth is required");
+                dobEditText.requestFocus();
                 return;
             }
 
@@ -117,7 +148,7 @@ public class CreateAccountPage extends AppCompatActivity {
                     .setTitle("Confirm Account Creation")
                     .setMessage("Username: " + username + "\nEmail: " + email + "\nMobile: " + mobile)
                     .setPositiveButton("CONFIRM", (dialog, which) -> {
-                        User user = new User(UUID.randomUUID().toString(), username, email, mobile);
+                        User user = new User(UUID.randomUUID().toString(), username, email, mobile, selectedDate.getTime());
                         UserPassword userPassword = new UserPassword(user.getUserId(), PasswordUtility.hashPassword(password));
 
                         List<User> userCache = cacheManager.getData("user_data", new TypeToken<List<User>>() {

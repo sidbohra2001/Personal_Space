@@ -27,7 +27,7 @@
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:scaleType="center"
-        android:src="@drawable/ic_view"
+        android:src="@drawable/ic_view_selector"
         app:tint="@color/slate_accent_teal" />
 
     <ImageButton

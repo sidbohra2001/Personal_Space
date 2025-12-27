@@ -44,24 +44,34 @@ public class VaultViewAdapter extends RecyclerView.Adapter<VaultViewAdapter.View
         Map.Entry<String, String> entry = data.get(position);
         holder.key.setText(entry.getKey());
         holder.value.setText("********"); // Masked value
+        holder.isValueVisible = false;
+        holder.viewButton.setSelected(false);
 
         holder.viewButton.setOnClickListener(v -> {
-            BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-                    .setTitle(context.getString(R.string.biometric_title))
-                    .setSubtitle(context.getString(R.string.biometric_subtitle))
-                    .setNegativeButtonText("Cancel")
-                    .build();
+            if (holder.isValueVisible) {
+                holder.value.setText("********");
+                holder.isValueVisible = false;
+                holder.viewButton.setSelected(false);
+            } else {
+                BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                        .setTitle(context.getString(R.string.biometric_title))
+                        .setSubtitle(context.getString(R.string.biometric_subtitle))
+                        .setNegativeButtonText("Cancel")
+                        .build();
 
-            BiometricPrompt biometricPrompt = new BiometricPrompt((AppCompatActivity) context, ContextCompat.getMainExecutor(context),
-                    new BiometricPrompt.AuthenticationCallback() {
-                        @Override
-                        public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                            super.onAuthenticationSucceeded(result);
-                            holder.value.setText(entry.getValue());
-                        }
-                    });
+                BiometricPrompt biometricPrompt = new BiometricPrompt((AppCompatActivity) context, ContextCompat.getMainExecutor(context),
+                        new BiometricPrompt.AuthenticationCallback() {
+                            @Override
+                            public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                                super.onAuthenticationSucceeded(result);
+                                holder.value.setText(entry.getValue());
+                                holder.isValueVisible = true;
+                                holder.viewButton.setSelected(true);
+                            }
+                        });
 
-            biometricPrompt.authenticate(promptInfo);
+                biometricPrompt.authenticate(promptInfo);
+            }
         });
 
         holder.copyButton.setOnClickListener(v -> {
@@ -80,6 +90,7 @@ public class VaultViewAdapter extends RecyclerView.Adapter<VaultViewAdapter.View
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView key, value;
         ImageButton viewButton, copyButton;
+        boolean isValueVisible;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
