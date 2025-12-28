@@ -1,5 +1,6 @@
 package com.sid.project.personal_space.fragment;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,7 +30,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class VaultFragment extends Fragment {
+public class VaultFragment extends Fragment implements VaultAdapter.SelectionListener {
 
     private RecyclerView vaultRecyclerView;
     private CacheManager cacheManager;
@@ -37,6 +38,11 @@ public class VaultFragment extends Fragment {
     private List<VaultDocument> allUserDocuments;
     private VaultAdapter adapter;
     private AutoCompleteTextView filterSpinner, sortSpinner;
+    private SelectionListener selectionListener;
+
+    public interface SelectionListener {
+        void onSelectionChanged(int selectionCount);
+    }
 
     public static VaultFragment newInstance(User user) {
         VaultFragment fragment = new VaultFragment();
@@ -44,6 +50,16 @@ public class VaultFragment extends Fragment {
         args.putSerializable("user", user);
         fragment.setArguments(args);
         return fragment;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof SelectionListener) {
+            selectionListener = (SelectionListener) context;
+        } else {
+            throw new RuntimeException(context.toString() + " must implement SelectionListener");
+        }
     }
 
     @Override
@@ -88,8 +104,7 @@ public class VaultFragment extends Fragment {
         List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
         allUserDocuments = new ArrayList<>();
         if (encryptedDocs == null) {
-            // If there are no documents, ensure the adapter is cleared
-            adapter = new VaultAdapter(new ArrayList<>(), currentUser);
+            adapter = new VaultAdapter(new ArrayList<>(), currentUser, this);
             vaultRecyclerView.setAdapter(adapter);
             return;
         }
@@ -110,10 +125,9 @@ public class VaultFragment extends Fragment {
         }
 
         allUserDocuments.sort(Comparator.comparing(VaultDocument::getTitle));
-        adapter = new VaultAdapter(allUserDocuments, currentUser);
+        adapter = new VaultAdapter(allUserDocuments, currentUser, this);
         vaultRecyclerView.setAdapter(adapter);
 
-        // Refresh spinners after data is loaded
         setupFilterSpinner();
         setupSortSpinner();
     }
@@ -159,17 +173,11 @@ public class VaultFragment extends Fragment {
                     .filter(doc -> doc.getCategory().equals(category))
                     .collect(Collectors.toList());
         }
-        adapter = new VaultAdapter(filteredList, currentUser);
-        vaultRecyclerView.setAdapter(adapter);
+        adapter.updateDocuments(filteredList);
     }
 
     private void sortDocuments(String sortOption) {
-        List<VaultDocument> currentlyDisplayedDocs = new ArrayList<>();
-        if (adapter != null) {
-            currentlyDisplayedDocs.addAll(adapter.getDocuments());
-        } else {
-            currentlyDisplayedDocs.addAll(allUserDocuments);
-        }
+        List<VaultDocument> currentlyDisplayedDocs = new ArrayList<>(adapter.getDocuments());
 
         if (sortOption.equals(getString(R.string.sort_date_asc))) {
             currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getDateOfCreation));
@@ -180,19 +188,13 @@ public class VaultFragment extends Fragment {
         } else if (sortOption.equals(getString(R.string.sort_title_desc))) {
             currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
         }
-
-        if (adapter != null) {
-            adapter.updateDocuments(currentlyDisplayedDocs);
-        }
+        adapter.updateDocuments(currentlyDisplayedDocs);
     }
 
     public List<VaultDocument> getSelectedDocuments() {
-        if (adapter != null) {
-            return adapter.getSelectedItems();
-        }
-        return new ArrayList<>();
+        return adapter != null ? adapter.getSelectedItems() : new ArrayList<>();
     }
-    
+
     public boolean isInSelectMode() {
         return adapter != null && adapter.isSelectMode();
     }
@@ -201,5 +203,35 @@ public class VaultFragment extends Fragment {
         if (adapter != null) {
             adapter.clearSelection();
         }
+    }
+
+    @Override
+    public void onSelectionChanged(int selectionCount) {
+        if (selectionListener != null) {
+            selectionListener.onSelectionChanged(selectionCount);
+        }
+    }
+
+    public void deleteSelectedDocuments() {
+        List<VaultDocument> selectedDocs = getSelectedDocuments();
+        if (selectedDocs.isEmpty()) return;
+
+        List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
+        if (encryptedDocs == null) return;
+
+        List<String> docIdsToDelete = selectedDocs.stream().map(VaultDocument::getDocId).collect(Collectors.toList());
+
+        encryptedDocs.removeIf(encryptedDoc -> {
+            try {
+                String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
+                VaultDocument doc = new Gson().fromJson(jsonDoc, VaultDocument.class);
+                return doc != null && docIdsToDelete.contains(doc.getDocId());
+            } catch (Exception e) {
+                return false;
+            }
+        });
+
+        cacheManager.saveData("vault_documents", encryptedDocs);
+        refreshVaultData();
     }
 }

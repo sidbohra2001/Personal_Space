@@ -20,7 +20,11 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -55,13 +59,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import java.util.UUID;
+import java.util.concurrent.Executor;
 
-public class UserDashboard extends AppCompatActivity {
+public class UserDashboard extends AppCompatActivity implements VaultFragment.SelectionListener {
 
     private BottomNavigationView bottomNavigationView;
     private FloatingActionButton fabAddEntry;
     private FloatingActionButton fabImportEntry;
     private FloatingActionButton fabExportEntry;
+    private FloatingActionButton fabDeleteEntry;
     private User user;
     private CacheManager cacheManager;
     private ActivityResultLauncher<Intent> filePickerLauncher;
@@ -100,6 +106,7 @@ public class UserDashboard extends AppCompatActivity {
             fabAddEntry.setVisibility(View.GONE);
             fabImportEntry.setVisibility(View.GONE);
             fabExportEntry.setVisibility(View.GONE);
+            fabDeleteEntry.setVisibility(View.GONE);
         }
     }
 
@@ -108,6 +115,7 @@ public class UserDashboard extends AppCompatActivity {
         fabAddEntry = findViewById(R.id.fab_add_entry);
         fabImportEntry = findViewById(R.id.fab_import_entry);
         fabExportEntry = findViewById(R.id.fab_export_entry);
+        fabDeleteEntry = findViewById(R.id.fab_delete_entry);
     }
 
     private void activityListeners() {
@@ -119,16 +127,19 @@ public class UserDashboard extends AppCompatActivity {
                 fabAddEntry.setVisibility(View.VISIBLE);
                 fabImportEntry.setVisibility(View.VISIBLE);
                 fabExportEntry.setVisibility(View.VISIBLE);
+                fabDeleteEntry.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_profile) {
                 selectedFragment = ProfileFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.GONE);
                 fabImportEntry.setVisibility(View.GONE);
                 fabExportEntry.setVisibility(View.GONE);
+                fabDeleteEntry.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
                 selectedFragment = new SettingsFragment();
                 fabAddEntry.setVisibility(View.GONE);
                 fabImportEntry.setVisibility(View.GONE);
                 fabExportEntry.setVisibility(View.GONE);
+                fabDeleteEntry.setVisibility(View.GONE);
             }
 
             if (selectedFragment != null) {
@@ -146,6 +157,8 @@ public class UserDashboard extends AppCompatActivity {
         fabImportEntry.setOnClickListener(v -> showImportDialog());
 
         fabExportEntry.setOnClickListener(v -> showExportDialog());
+
+        fabDeleteEntry.setOnClickListener(v -> showDeleteBiometricPrompt());
     }
 
     private void loadFragment(Fragment fragment) {
@@ -291,19 +304,40 @@ public class UserDashboard extends AppCompatActivity {
 
     private void saveFileToDownloads(String data, String key, String numberOfFiles) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
-        String fileName = "vault_export_"+numberOfFiles+ "_docs_" + sdf.format(new Date()) + ".txt";
-        try {
-            File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PersonalSpace");
-            if (!dir.exists()) {
-                dir.mkdirs();
-            }
-            File file = new File(dir, fileName);
-            try (FileOutputStream fos = new FileOutputStream(file)) {
-                fos.write(data.getBytes());
-            }
-            file.setReadOnly();
+        String fileName = "vault_export_" + numberOfFiles + "_docs_" + sdf.format(new Date()) + ".txt";
 
-            showExportSuccessDialog(key, file);
+        Uri fileUri;
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                values.put(MediaStore.MediaColumns.MIME_TYPE, "text/plain");
+                values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PersonalSpace");
+
+                fileUri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (fileUri == null) {
+                    throw new IOException("Failed to create new MediaStore record.");
+                }
+                try (OutputStream outputStream = getContentResolver().openOutputStream(fileUri)) {
+                    if (outputStream == null) {
+                        throw new IOException("Failed to open output stream.");
+                    }
+                    outputStream.write(data.getBytes());
+                }
+            } else {
+                File downloadsDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PersonalSpace");
+                if (!downloadsDir.exists()) {
+                    downloadsDir.mkdirs();
+                }
+                File file = new File(downloadsDir, fileName);
+                try (FileOutputStream fos = new FileOutputStream(file)) {
+                    fos.write(data.getBytes());
+                }
+                fileUri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", file);
+            }
+
+            showExportSuccessDialog(key, fileUri);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -311,7 +345,7 @@ public class UserDashboard extends AppCompatActivity {
         }
     }
 
-    private void showExportSuccessDialog(String key, File file) {
+    private void showExportSuccessDialog(String key, Uri fileUri) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         LayoutInflater inflater = this.getLayoutInflater();
         View dialogView = inflater.inflate(R.layout.dialog_export, null);
@@ -323,7 +357,7 @@ public class UserDashboard extends AppCompatActivity {
         Button goToFleButton = dialogView.findViewById(R.id.go_to_file_button);
 
         exportKeyTextView.setText(key);
-        exportPathTextView.setText("File saved to: "+file.getAbsolutePath());
+        exportPathTextView.setText("File saved to Downloads/PersonalSpace");
 
         final AlertDialog dialog = builder.create();
 
@@ -335,8 +369,8 @@ public class UserDashboard extends AppCompatActivity {
         });
 
         goToFleButton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setDataAndType(Uri.fromFile(file), "*/*");
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(fileUri, "text/plain");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
@@ -352,6 +386,42 @@ public class UserDashboard extends AppCompatActivity {
     private String generateRandomKey() {
         Random random = new Random();
         int number = random.nextInt(999999);
-        return String.format("%06d", number);
+        return String.format(Locale.US, "%06d", number);
+    }
+
+    @Override
+    public void onSelectionChanged(int selectionCount) {
+        if (selectionCount > 0) {
+            fabImportEntry.setVisibility(View.INVISIBLE);
+            fabDeleteEntry.setVisibility(View.VISIBLE);
+        } else {
+            fabImportEntry.setVisibility(View.VISIBLE);
+            fabDeleteEntry.setVisibility(View.GONE);
+        }
+    }
+
+    private void showDeleteBiometricPrompt() {
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                super.onAuthenticationSucceeded(result);
+                deleteSelectedDocuments();
+            }
+        });
+
+        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle(getString(R.string.biometric_title))
+                .setSubtitle(getString(R.string.delete_confirmation_message))
+                .setNegativeButtonText(getString(R.string.cancel))
+                .build();
+        biometricPrompt.authenticate(promptInfo);
+    }
+
+    private void deleteSelectedDocuments() {
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        if (currentFragment instanceof VaultFragment) {
+            ((VaultFragment) currentFragment).deleteSelectedDocuments();
+        }
     }
 }

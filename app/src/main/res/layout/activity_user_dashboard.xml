@@ -37,7 +37,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
         android:src="@drawable/ic_export"
-        app:layout_constraintBottom_toTopOf="@+id/fab_import_entry"
+        app:layout_constraintBottom_toTopOf="@+id/fab_add_entry"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -47,7 +47,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
         android:src="@drawable/ic_import"
-        app:layout_constraintBottom_toTopOf="@+id/fab_add_entry"
+        app:layout_constraintBottom_toTopOf="@+id/fab_export_entry"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -58,5 +58,17 @@
         android:src="@android:drawable/ic_input_add"
         app:layout_constraintBottom_toTopOf="@+id/bottom_navigation"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_delete_entry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_delete"
+        android:visibility="gone"
+        app:backgroundTint="@color/red_500"
+        app:layout_constraintBottom_toBottomOf="@+id/fab_import_entry"
+        app:layout_constraintEnd_toEndOf="@+id/fab_import_entry"
+        app:layout_constraintStart_toStartOf="@+id/fab_import_entry"
+        app:layout_constraintTop_toTopOf="@+id/fab_import_entry" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

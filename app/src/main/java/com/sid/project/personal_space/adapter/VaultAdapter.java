@@ -28,10 +28,16 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
     private final User currentUser;
     private boolean isSelectMode = false;
     private final List<VaultDocument> selectedItems = new ArrayList<>();
+    private SelectionListener selectionListener;
 
-    public VaultAdapter(List<VaultDocument> documents, User currentUser) {
+    public interface SelectionListener {
+        void onSelectionChanged(int selectionCount);
+    }
+
+    public VaultAdapter(List<VaultDocument> documents, User currentUser, SelectionListener selectionListener) {
         this.documents = documents;
         this.currentUser = currentUser;
+        this.selectionListener = selectionListener;
     }
 
     @NonNull
@@ -89,11 +95,17 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
         } else {
             selectedItems.add(document);
         }
+        if (selectionListener != null) {
+            selectionListener.onSelectionChanged(selectedItems.size());
+        }
     }
 
     public void clearSelection() {
         isSelectMode = false;
         selectedItems.clear();
+        if (selectionListener != null) {
+            selectionListener.onSelectionChanged(0);
+        }
         notifyDataSetChanged();
     }
 
