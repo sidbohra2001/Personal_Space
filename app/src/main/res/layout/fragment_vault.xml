@@ -26,6 +26,10 @@
             <AutoCompleteTextView
                 android:id="@+id/filter_spinner"
                 android:layout_width="match_parent"
+                android:inputType="none"
+                android:focusable="false"
+                android:textColor="@color/slate_text_primary"
+                android:backgroundTint="@color/slate_dark_background"
                 android:layout_height="wrap_content" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -42,6 +46,10 @@
             <AutoCompleteTextView
                 android:id="@+id/sort_spinner"
                 android:layout_width="match_parent"
+                android:inputType="none"
+                android:focusable="false"
+                android:textColor="@color/slate_text_primary"
+                android:backgroundTint="@color/slate_dark_background"
                 android:layout_height="wrap_content" />
         </com.google.android.material.textfield.TextInputLayout>
 

@@ -8,21 +8,26 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.sid.project.personal_space.R;
 import com.sid.project.personal_space.activity.vault.ViewVaultDocument;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHolder> {
 
-    private final List<VaultDocument> documents;
+    private List<VaultDocument> documents;
     private final User currentUser;
+    private boolean isSelectMode = false;
+    private final List<VaultDocument> selectedItems = new ArrayList<>();
 
     public VaultAdapter(List<VaultDocument> documents, User currentUser) {
         this.documents = documents;
@@ -38,7 +43,35 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
 
     @Override
     public void onBindViewHolder(@NonNull VaultViewHolder holder, int position) {
-        holder.bind(documents.get(position));
+        VaultDocument document = documents.get(position);
+        holder.bind(document);
+
+        holder.itemView.setOnClickListener(v -> {
+            if (isSelectMode) {
+                toggleSelection(document);
+                if (selectedItems.isEmpty()) {
+                    isSelectMode = false;
+                    notifyDataSetChanged();
+                } else {
+                    notifyItemChanged(position);
+                }
+            } else {
+                Context context = holder.itemView.getContext();
+                Intent intent = new Intent(context, ViewVaultDocument.class);
+                intent.putExtra("document", document);
+                intent.putExtra("user", currentUser);
+                context.startActivity(intent);
+            }
+        });
+
+        holder.itemView.setOnLongClickListener(v -> {
+            if (!isSelectMode) {
+                isSelectMode = true;
+                toggleSelection(document);
+                notifyDataSetChanged();
+            }
+            return true;
+        });
     }
 
     @Override
@@ -50,27 +83,47 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
         return documents;
     }
 
+    public void toggleSelection(VaultDocument document) {
+        if (selectedItems.contains(document)) {
+            selectedItems.remove(document);
+        } else {
+            selectedItems.add(document);
+        }
+    }
+
+    public void clearSelection() {
+        isSelectMode = false;
+        selectedItems.clear();
+        notifyDataSetChanged();
+    }
+
+    public void updateDocuments(List<VaultDocument> newDocuments) {
+        this.documents.clear();
+        this.documents.addAll(newDocuments);
+        notifyDataSetChanged();
+    }
+
+    public boolean isSelectMode() {
+        return isSelectMode;
+    }
+
+    public List<VaultDocument> getSelectedItems() {
+        return selectedItems;
+    }
+
     class VaultViewHolder extends RecyclerView.ViewHolder {
         private final TextView titleTextView;
         private final TextView categoryTextView;
         private final TextView lastModifiedTextView;
+        final MaterialCardView cardView;
+
 
         public VaultViewHolder(@NonNull View itemView) {
             super(itemView);
             titleTextView = itemView.findViewById(R.id.document_title);
             categoryTextView = itemView.findViewById(R.id.document_category);
             lastModifiedTextView = itemView.findViewById(R.id.document_last_modified);
-
-            itemView.setOnClickListener(v -> {
-                int position = getAdapterPosition();
-                if (position != RecyclerView.NO_POSITION) {
-                    Context context = itemView.getContext();
-                    Intent intent = new Intent(context, ViewVaultDocument.class);
-                    intent.putExtra("document", documents.get(position));
-                    intent.putExtra("user", currentUser);
-                    context.startActivity(intent);
-                }
-            });
+            cardView = (MaterialCardView) itemView;
         }
 
         public void bind(VaultDocument document) {
@@ -80,6 +133,16 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
             String formattedDate = sdf.format(document.getDateOfModification());
             lastModifiedTextView.setText(String.format("Modified: %s", formattedDate));
+
+            if (isSelectMode) {
+                cardView.setCardBackgroundColor(
+                        selectedItems.contains(document) ? 
+                                ContextCompat.getColor(itemView.getContext(), R.color.red_500) :
+                                ContextCompat.getColor(itemView.getContext(), R.color.slate_card_background)
+                );
+            } else {
+                cardView.setCardBackgroundColor(ContextCompat.getColor(itemView.getContext(), R.color.slate_card_background));
+            }
         }
     }
 }
