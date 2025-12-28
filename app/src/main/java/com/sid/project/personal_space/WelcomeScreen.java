@@ -2,6 +2,8 @@ package com.sid.project.personal_space;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,6 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textview.MaterialTextView;
 import com.sid.project.personal_space.activity.createaccount.CreateAccountPage;
 import com.sid.project.personal_space.activity.login.LoginPage;
 import com.sid.project.personal_space.animate.ButtonAnimations;
@@ -20,6 +23,8 @@ public class WelcomeScreen extends AppCompatActivity {
 
     private MaterialButton logInButton, createAccountButton, clearAllDataButton;
     private CacheManager cacheManager;
+    private LinearLayout welcomeScreenLogo;
+    private MaterialTextView welcomeText, welcomeScreenAppName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +39,7 @@ public class WelcomeScreen extends AppCompatActivity {
 
         initializeResources();
         assignListeners();
+        animateWelcomeScreen();
     }
 
     // ================================================ OVERRIDDEN METHODS =========================================================
@@ -68,6 +74,9 @@ public class WelcomeScreen extends AppCompatActivity {
     private void initializeResources() {
         cacheManager = new CacheManager(this);
 
+        welcomeScreenLogo = findViewById(R.id.welcome_screen_logo);
+        welcomeText = findViewById(R.id.welcome_text);
+        welcomeScreenAppName = findViewById(R.id.welcome_screen_app_name);
         logInButton = findViewById(R.id.welcome_screen_log_in);
         createAccountButton = findViewById(R.id.welcome_screen_create_account);
         clearAllDataButton = findViewById(R.id.clear_all_data_button);
@@ -88,5 +97,13 @@ public class WelcomeScreen extends AppCompatActivity {
             cacheManager.clearAll();
             Toast.makeText(this, "All data cleared", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    private void animateWelcomeScreen() {
+        welcomeScreenLogo.animate().alpha(1f).translationY(0).setDuration(500).setInterpolator(new AccelerateDecelerateInterpolator()).setStartDelay(200).start();
+        welcomeText.animate().alpha(1f).translationY(0).setDuration(500).setInterpolator(new AccelerateDecelerateInterpolator()).setStartDelay(400).start();
+        welcomeScreenAppName.animate().alpha(1f).translationY(0).setDuration(500).setInterpolator(new AccelerateDecelerateInterpolator()).setStartDelay(600).start();
+        logInButton.animate().alpha(1f).translationY(0).setDuration(500).setInterpolator(new AccelerateDecelerateInterpolator()).setStartDelay(800).start();
+        createAccountButton.animate().alpha(1f).translationY(0).setDuration(500).setInterpolator(new AccelerateDecelerateInterpolator()).setStartDelay(1000).start();
     }
 }
