@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,6 +39,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     private List<VaultDocument> allUserDocuments;
     private VaultAdapter adapter;
     private AutoCompleteTextView filterSpinner, sortSpinner;
+    private TextView vaultInstructionText;
     private SelectionListener selectionListener;
 
     public interface SelectionListener {
@@ -81,6 +83,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
         vaultRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         filterSpinner = view.findViewById(R.id.filter_spinner);
         sortSpinner = view.findViewById(R.id.sort_spinner);
+        vaultInstructionText = view.findViewById(R.id.vault_instruction_text);
         return view;
     }
 
@@ -209,6 +212,11 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     public void onSelectionChanged(int selectionCount) {
         if (selectionListener != null) {
             selectionListener.onSelectionChanged(selectionCount);
+        }
+        if (selectionCount > 0) {
+            vaultInstructionText.setText(R.string.vault_instruction_click_to_select);
+        } else {
+            vaultInstructionText.setText(R.string.vault_instruction_hold_to_select);
         }
     }
 

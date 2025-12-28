@@ -96,4 +96,6 @@ Sign In Now</string>
     <string name="decryption_key_hint">Enter Decryption Key</string>
     <string name="select_file_button_text">Select File</string>
     <string name="no_file_selected_text">No file selected</string>
+    <string name="vault_instruction_hold_to_select">Hold any item to select it for Delete/Export</string>
+    <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
 </resources>
