@@ -1,7 +1,14 @@
 package com.sid.project.personal_space.activity.vault;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -11,6 +18,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -27,6 +35,10 @@ import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Locale;
@@ -58,8 +70,10 @@ public class ViewVaultDocument extends AppCompatActivity {
         populateUi();
 
         Button deleteButton = findViewById(R.id.delete_button);
+        Button exportButton = findViewById(R.id.export_button);
         Button editButton = findViewById(R.id.edit_button);
         deleteButton.setOnClickListener(v -> showDeleteConfirmationDialog());
+        exportButton.setOnClickListener(v -> showExportBiometricPrompt());
         editButton.setOnClickListener(v -> showEditBiometricPrompt());
     }
 
@@ -184,5 +198,97 @@ public class ViewVaultDocument extends AppCompatActivity {
                 .setNegativeButtonText(getString(R.string.cancel))
                 .build();
         biometricPrompt.authenticate(promptInfo);
+    }
+
+    private void showExportBiometricPrompt() {
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                super.onAuthenticationSucceeded(result);
+                exportDocument();
+            }
+        });
+
+        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle(getString(R.string.biometric_title))
+                .setSubtitle(getString(R.string.biometric_subtitle))
+                .setNegativeButtonText(getString(R.string.cancel))
+                .build();
+        biometricPrompt.authenticate(promptInfo);
+    }
+
+    private void exportDocument() {
+        String tempKey = generateTemporaryKey();
+        try {
+            String jsonDocument = new Gson().toJson(document);
+            String encryptedData = CryptoUtility.encrypt(jsonDocument, tempKey);
+
+            File file = saveEncryptedDataToFile(encryptedData);
+            showExportDialog(tempKey, file);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error exporting document", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String generateTemporaryKey() {
+        SecureRandom random = new SecureRandom();
+        int num = random.nextInt(1000000);
+        return String.format(Locale.US, "%06d", num);
+    }
+
+    private File saveEncryptedDataToFile(String encryptedData) throws IOException {
+        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PersonalSpace");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File file = new File(dir, document.getTitle().replaceAll("[\\/:*?\"<>|]", "_") + ".txt");
+        try (FileOutputStream fos = new FileOutputStream(file)) {
+            fos.write(encryptedData.getBytes());
+        }
+        file.setReadOnly();
+        return file;
+    }
+
+    private void showExportDialog(String key, File file) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = this.getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_export, null);
+        builder.setView(dialogView);
+
+        TextView keyTextView = dialogView.findViewById(R.id.export_key_textview);
+        TextView pathTextView = dialogView.findViewById(R.id.export_path_textview);
+        Button copyKeyButton = dialogView.findViewById(R.id.copy_key_button);
+        Button goToButton = dialogView.findViewById(R.id.go_to_file_button);
+
+        keyTextView.setText(key);
+        pathTextView.setText("File saved to: " + file.getAbsolutePath());
+
+        AlertDialog dialog = builder.create();
+
+        copyKeyButton.setOnClickListener(v -> {
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("Export Key", key);
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, R.string.key_copied_message, Toast.LENGTH_SHORT).show();
+        });
+
+        goToButton.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            Uri uri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", file.getParentFile());
+            intent.setDataAndType(uri, "resource/folder");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            if (intent.resolveActivity(getPackageManager()) != null) {
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, "No file manager found to handle this action", Toast.LENGTH_SHORT).show();
+            }
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
 }

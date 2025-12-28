@@ -19,6 +19,16 @@
     <string name="create_account_mobile_hint">Enter Mobile Number</string>
     <string name="create_account_dob_hint">Enter Date of Birth</string>
     <string name="create_account_password_hint">Create Password</string>
+    <string name="export_button">Export</string>
+    <string name="export_key_title">Export Key</string>
+    <string name="export_key_message">Your one-time export key is:</string>
+    <string name="export_data_title">Exported Data</string>
+    <string name="copy">Copy</string>
+    <string name="ok">OK</string>
+    <string name="key_copied_message">Key copied to clipboard</string>
+    <string name="data_copied_message">Exported data copied to clipboard</string>
+    <string name="go_to_file_button">Go To File</string>
+
     <string name="create_account_confirm_password_hint">Confirm Password</string>
     <string name="create_account_button">Create Account</string>
     <string name="clear_all_data">Clear All Data</string>
