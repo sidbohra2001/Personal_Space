@@ -36,7 +36,8 @@
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             app:endIconTint="@color/slate_text_secondary"
-            android:textColorHint="@color/slate_text_secondary"            android:hint="@string/sort_by">
+            android:textColorHint="@color/slate_text_secondary"
+            android:hint="@string/sort_by">
 
             <AutoCompleteTextView
                 android:id="@+id/sort_spinner"

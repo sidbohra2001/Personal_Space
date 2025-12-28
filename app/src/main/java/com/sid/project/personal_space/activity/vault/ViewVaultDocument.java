@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.DocumentsContract;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -276,9 +277,16 @@ public class ViewVaultDocument extends AppCompatActivity {
         });
 
         goToButton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            Uri uri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", file.getParentFile());
-            intent.setDataAndType(uri, "resource/folder");
+            File parentDir = file.getParentFile();
+            if (parentDir == null) {
+                Toast.makeText(this, "Cannot open file location.", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+                return;
+            }
+
+            Uri dirUri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", parentDir);
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setDataAndType(dirUri, "*/*");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
             if (intent.resolveActivity(getPackageManager()) != null) {

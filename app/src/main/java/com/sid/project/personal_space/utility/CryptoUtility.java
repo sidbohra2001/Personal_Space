@@ -6,11 +6,16 @@ import android.util.Base64;
 
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
+import java.security.SecureRandom;
+import java.security.spec.KeySpec;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.PBEKeySpec;
+import javax.crypto.spec.SecretKeySpec;
 
 public class CryptoUtility {
 
@@ -22,17 +27,12 @@ public class CryptoUtility {
     private static final String KEY_ALIAS_PREFIX = "PersonalSpaceSecretKey_";
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
 
-    private static final int GCM_IV_LENGTH = 12; // GCM Recommended IV length
-    private static final int GCM_TAG_LENGTH = 128; // GCM Recommended Auth Tag length
+    private static final int GCM_IV_LENGTH = 12;
+    private static final int GCM_TAG_LENGTH = 128;
+    private static final int SALT_LENGTH = 16;
+    private static final int PBKDF2_ITERATIONS = 65536;
+    private static final String PBKDF2_ALGORITHM = "PBKDF2WithHmacSHA256";
 
-    /**
-     * Encrypts the given string using a user-specific key from the Android Keystore.
-     *
-     * @param dataToEncrypt The string to encrypt.
-     * @param userId The ID of the user, to generate a unique key alias.
-     * @return A Base64 encoded string containing the IV and the encrypted data.
-     * @throws Exception if encryption fails.
-     */
     public static String encrypt(String dataToEncrypt, String userId) throws Exception {
         SecretKey secretKey = getOrCreateSecretKey(userId);
 
@@ -42,7 +42,6 @@ public class CryptoUtility {
         byte[] iv = cipher.getIV();
         byte[] encryptedBytes = cipher.doFinal(dataToEncrypt.getBytes(StandardCharsets.UTF_8));
 
-        // Prepend the IV to the encrypted data for storage
         byte[] combined = new byte[iv.length + encryptedBytes.length];
         System.arraycopy(iv, 0, combined, 0, iv.length);
         System.arraycopy(encryptedBytes, 0, combined, iv.length, encryptedBytes.length);
@@ -50,37 +49,20 @@ public class CryptoUtility {
         return Base64.encodeToString(combined, Base64.DEFAULT);
     }
 
-    /**
-     * Decrypts the given string using a user-specific key from the Android Keystore.
-     *
-     * @param dataToDecrypt The Base64 encoded string (IV + encrypted data).
-     * @param userId The ID of the user, to retrieve the correct key alias.
-     * @return The original decrypted string.
-     * @throws Exception if decryption fails.
-     */
     public static String decrypt(String dataToDecrypt, String userId) throws Exception {
         SecretKey secretKey = getOrCreateSecretKey(userId);
         byte[] decodedData = Base64.decode(dataToDecrypt, Base64.DEFAULT);
 
-        // Extract the IV from the beginning of the data
         GCMParameterSpec spec = new GCMParameterSpec(GCM_TAG_LENGTH, decodedData, 0, GCM_IV_LENGTH);
 
         final Cipher cipher = Cipher.getInstance(TRANSFORMATION);
         cipher.init(Cipher.DECRYPT_MODE, secretKey, spec);
 
-        // Decrypt the data part (after the IV)
         byte[] decryptedBytes = cipher.doFinal(decodedData, GCM_IV_LENGTH, decodedData.length - GCM_IV_LENGTH);
 
         return new String(decryptedBytes, StandardCharsets.UTF_8);
     }
 
-    /**
-     * Retrieves the secret key for a specific user from the Android Keystore. If it doesn't exist, it creates a new one.
-     *
-     * @param userId The ID of the user to create a unique alias.
-     * @return The SecretKey for encryption/decryption.
-     * @throws Exception if key retrieval or generation fails.
-     */
     private static SecretKey getOrCreateSecretKey(String userId) throws Exception {
         KeyStore keyStore = KeyStore.getInstance(ANDROID_KEYSTORE);
         keyStore.load(null);
@@ -95,7 +77,7 @@ public class CryptoUtility {
                     KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
                     .setBlockModes(BLOCK_MODE)
                     .setEncryptionPaddings(PADDING)
-                    .setRandomizedEncryptionRequired(true) // Ensures a new IV is used for each encryption
+                    .setRandomizedEncryptionRequired(true)
                     .build();
 
             keyGenerator.init(parameterSpec);

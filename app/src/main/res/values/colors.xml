@@ -56,4 +56,6 @@
     <color name="slate_text_secondary">#A0AEC0</color>   <!-- Lighter gray for hints/secondary text -->
     <color name="slate_accent_blue">#3182CE</color>      <!-- A vibrant, modern blue for buttons -->
     <color name="slate_accent_teal">#319795</color>
+    <color name="slate_dark_button">#2D3748</color>
+
 </resources>
