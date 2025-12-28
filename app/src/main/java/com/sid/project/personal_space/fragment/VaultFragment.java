@@ -23,7 +23,6 @@ import com.sid.project.personal_space.model.VaultDocument;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -39,16 +38,22 @@ public class VaultFragment extends Fragment {
     private VaultAdapter adapter;
     private AutoCompleteTextView filterSpinner, sortSpinner;
 
-    public VaultFragment() {
-        // Required empty public constructor
+    public static VaultFragment newInstance(User user) {
+        VaultFragment fragment = new VaultFragment();
+        Bundle args = new Bundle();
+        args.putSerializable("user", user);
+        fragment.setArguments(args);
+        return fragment;
     }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            currentUser = (User) getArguments().getSerializable("user");
+        }
         if (getActivity() != null) {
             cacheManager = new CacheManager(getActivity());
-            currentUser = (User) getActivity().getIntent().getSerializableExtra("user");
         }
     }
 
@@ -72,6 +77,10 @@ public class VaultFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        loadAndDisplayVaultDocuments();
+    }
+
+    public void refreshVaultData() {
         loadAndDisplayVaultDocuments();
     }
 
@@ -158,13 +167,13 @@ public class VaultFragment extends Fragment {
         }
 
         if (sortOption.equals(getString(R.string.sort_date_asc))) {
-            Collections.sort(currentlyDisplayedDocs, Comparator.comparing(VaultDocument::getDateOfCreation));
+            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getDateOfCreation));
         } else if (sortOption.equals(getString(R.string.sort_date_desc))) {
-            Collections.sort(currentlyDisplayedDocs, Comparator.comparing(VaultDocument::getDateOfCreation).reversed());
+            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getDateOfCreation).reversed());
         } else if (sortOption.equals(getString(R.string.sort_title_asc))) {
-            Collections.sort(currentlyDisplayedDocs, Comparator.comparing(VaultDocument::getTitle));
+            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle));
         } else if (sortOption.equals(getString(R.string.sort_title_desc))) {
-            Collections.sort(currentlyDisplayedDocs, Comparator.comparing(VaultDocument::getTitle).reversed());
+            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
         }
 
         adapter = new VaultAdapter(currentlyDisplayedDocs, currentUser);

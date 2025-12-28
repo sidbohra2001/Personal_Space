@@ -1,10 +1,17 @@
 package com.sid.project.personal_space.activity.dashboard;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -13,23 +20,43 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.sid.project.personal_space.R;
 import com.sid.project.personal_space.activity.vault.CreateVaultDocument;
-import com.sid.project.personal_space.model.User;
+import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.fragment.ProfileFragment;
 import com.sid.project.personal_space.fragment.SettingsFragment;
 import com.sid.project.personal_space.fragment.VaultFragment;
+import com.sid.project.personal_space.model.User;
+import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.utility.CryptoUtility;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
 
 public class UserDashboard extends AppCompatActivity {
 
     private BottomNavigationView bottomNavigationView;
     private FloatingActionButton fabAddEntry;
+    private FloatingActionButton fabImportEntry;
     private User user;
+    private CacheManager cacheManager;
+    private ActivityResultLauncher<Intent> filePickerLauncher;
+    private Uri selectedFileUri;
+    private TextView selectedFilePathTextView;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_user_dashboard);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.user_dashboard_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -38,19 +65,33 @@ public class UserDashboard extends AppCompatActivity {
         });
 
         user = (User) getIntent().getSerializableExtra("user");
+        cacheManager = new CacheManager(this);
 
         initializeViews();
         activityListeners();
 
-        // Set initial fragment
+        filePickerLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                        selectedFileUri = result.getData().getData();
+                        if (selectedFilePathTextView != null) {
+                            selectedFilePathTextView.setText(selectedFileUri.getPath());
+                        }
+                    }
+                });
+
         if (savedInstanceState == null) {
-            bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
+            loadFragment(ProfileFragment.newInstance(user));
+            fabAddEntry.setVisibility(View.GONE);
+            fabImportEntry.setVisibility(View.GONE);
         }
     }
 
     private void initializeViews() {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         fabAddEntry = findViewById(R.id.fab_add_entry);
+        fabImportEntry = findViewById(R.id.fab_import_entry);
     }
 
     private void activityListeners() {
@@ -58,20 +99,21 @@ public class UserDashboard extends AppCompatActivity {
             Fragment selectedFragment = null;
             int itemId = item.getItemId();
             if (itemId == R.id.navigation_vault) {
-                selectedFragment = new VaultFragment();
+                selectedFragment = VaultFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.VISIBLE);
+                fabImportEntry.setVisibility(View.VISIBLE);
             } else if (itemId == R.id.navigation_profile) {
                 selectedFragment = ProfileFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.GONE);
+                fabImportEntry.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
                 selectedFragment = new SettingsFragment();
                 fabAddEntry.setVisibility(View.GONE);
+                fabImportEntry.setVisibility(View.GONE);
             }
 
             if (selectedFragment != null) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, selectedFragment)
-                        .commit();
+                loadFragment(selectedFragment);
             }
             return true;
         });
@@ -81,5 +123,123 @@ public class UserDashboard extends AppCompatActivity {
             intent.putExtra("user", user);
             startActivity(intent);
         });
+
+        fabImportEntry.setOnClickListener(v -> showImportDialog());
+    }
+
+    private void loadFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
+    }
+
+    private void openFilePicker() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        filePickerLauncher.launch(intent);
+    }
+
+    private void showImportDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = this.getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_import_file, null);
+        builder.setView(dialogView);
+
+        final TextInputEditText keyInput = dialogView.findViewById(R.id.decryption_key_edit_text);
+        selectedFilePathTextView = dialogView.findViewById(R.id.selected_file_path);
+
+        selectedFileUri = null;
+        selectedFilePathTextView.setText("No file selected");
+
+        final AlertDialog dialog = builder.create();
+
+        dialogView.findViewById(R.id.select_file_button).setOnClickListener(v -> openFilePicker());
+
+        dialogView.findViewById(R.id.import_button).setOnClickListener(v -> {
+            String key = keyInput.getText().toString();
+            if (selectedFileUri == null) {
+                Toast.makeText(this, "Please select a file first.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            try {
+                String fileContent = readFileContent(selectedFileUri);
+                importDocuments(key, fileContent);
+                dialog.dismiss();
+            } catch (IOException e) {
+                e.printStackTrace();
+                Toast.makeText(this, "Failed to read file", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        dialogView.findViewById(R.id.cancel_button).setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+    }
+
+    private String readFileContent(Uri uri) throws IOException {
+        StringBuilder stringBuilder = new StringBuilder();
+        try (InputStream inputStream = getContentResolver().openInputStream(uri);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                stringBuilder.append(line);
+            }
+        }
+        return stringBuilder.toString();
+    }
+
+    private void importDocuments(String key, String fileContent) {
+        if (key.isEmpty() || fileContent.isEmpty()) {
+            Toast.makeText(this, "Key and file content cannot be empty", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            String decryptedJson = CryptoUtility.decrypt(fileContent, key);
+            Gson gson = new Gson();
+            if (decryptedJson.trim().startsWith("[")) {
+                List<VaultDocument> importedDocuments = gson.fromJson(decryptedJson, new TypeToken<List<VaultDocument>>() {}.getType());
+                saveDocuments(importedDocuments);
+            } else {
+                VaultDocument importedDocument = gson.fromJson(decryptedJson, VaultDocument.class);
+                List<VaultDocument> importedDocuments = new ArrayList<>();
+                if (importedDocument != null) {
+                    importedDocuments.add(importedDocument);
+                }
+                saveDocuments(importedDocuments);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Import failed. Check the key and file content.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void saveDocuments(List<VaultDocument> documents) throws Exception {
+        if (documents != null && !documents.isEmpty()) {
+            List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
+            if (encryptedDocs == null) {
+                encryptedDocs = new ArrayList<>();
+            }
+
+            for (VaultDocument doc : documents) {
+                doc.setDocId(UUID.randomUUID().toString());
+                doc.setUserId(user.getUserId());
+                doc.setDateOfModification(new Date());
+                String updatedJsonDoc = new Gson().toJson(doc);
+                String encryptedDoc = CryptoUtility.encrypt(updatedJsonDoc, user.getUserId());
+                encryptedDocs.add(encryptedDoc);
+            }
+
+            cacheManager.saveData("vault_documents", encryptedDocs);
+
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+            if (currentFragment instanceof VaultFragment) {
+                ((VaultFragment) currentFragment).refreshVaultData();
+            }
+            Toast.makeText(this, "Documents imported successfully", Toast.LENGTH_SHORT).show();
+        }
     }
 }
