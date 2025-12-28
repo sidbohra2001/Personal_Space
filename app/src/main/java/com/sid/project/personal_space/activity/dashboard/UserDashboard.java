@@ -2,11 +2,19 @@ package com.sid.project.personal_space.activity.dashboard;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,12 +42,18 @@ import com.sid.project.personal_space.model.VaultDocument;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.Random;
 import java.util.UUID;
 
 public class UserDashboard extends AppCompatActivity {
@@ -47,12 +61,12 @@ public class UserDashboard extends AppCompatActivity {
     private BottomNavigationView bottomNavigationView;
     private FloatingActionButton fabAddEntry;
     private FloatingActionButton fabImportEntry;
+    private FloatingActionButton fabExportEntry;
     private User user;
     private CacheManager cacheManager;
     private ActivityResultLauncher<Intent> filePickerLauncher;
     private Uri selectedFileUri;
     private TextView selectedFilePathTextView;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -85,6 +99,7 @@ public class UserDashboard extends AppCompatActivity {
             loadFragment(ProfileFragment.newInstance(user));
             fabAddEntry.setVisibility(View.GONE);
             fabImportEntry.setVisibility(View.GONE);
+            fabExportEntry.setVisibility(View.GONE);
         }
     }
 
@@ -92,6 +107,7 @@ public class UserDashboard extends AppCompatActivity {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         fabAddEntry = findViewById(R.id.fab_add_entry);
         fabImportEntry = findViewById(R.id.fab_import_entry);
+        fabExportEntry = findViewById(R.id.fab_export_entry);
     }
 
     private void activityListeners() {
@@ -102,14 +118,17 @@ public class UserDashboard extends AppCompatActivity {
                 selectedFragment = VaultFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.VISIBLE);
                 fabImportEntry.setVisibility(View.VISIBLE);
+                fabExportEntry.setVisibility(View.VISIBLE);
             } else if (itemId == R.id.navigation_profile) {
                 selectedFragment = ProfileFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.GONE);
                 fabImportEntry.setVisibility(View.GONE);
+                fabExportEntry.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
                 selectedFragment = new SettingsFragment();
                 fabAddEntry.setVisibility(View.GONE);
                 fabImportEntry.setVisibility(View.GONE);
+                fabExportEntry.setVisibility(View.GONE);
             }
 
             if (selectedFragment != null) {
@@ -125,6 +144,8 @@ public class UserDashboard extends AppCompatActivity {
         });
 
         fabImportEntry.setOnClickListener(v -> showImportDialog());
+
+        fabExportEntry.setOnClickListener(v -> showExportDialog());
     }
 
     private void loadFragment(Fragment fragment) {
@@ -241,5 +262,96 @@ public class UserDashboard extends AppCompatActivity {
             }
             Toast.makeText(this, "Documents imported successfully", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void showExportDialog() {
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        if (!(currentFragment instanceof VaultFragment)) return;
+
+        VaultFragment vaultFragment = (VaultFragment) currentFragment;
+        List<VaultDocument> selectedDocuments = vaultFragment.getSelectedDocuments();
+
+        if (selectedDocuments.isEmpty()) {
+            Toast.makeText(this, "No documents selected for export.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String key = generateRandomKey();
+        String jsonToEncrypt = new Gson().toJson(selectedDocuments);
+
+        try {
+            String encryptedData = CryptoUtility.encrypt(jsonToEncrypt, key);
+            saveFileToDownloads(encryptedData, key, String.valueOf(selectedDocuments.size()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Export failed.", Toast.LENGTH_SHORT).show();
+        }
+        vaultFragment.clearSelection();
+    }
+
+    private void saveFileToDownloads(String data, String key, String numberOfFiles) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
+        String fileName = "vault_export_"+numberOfFiles+ "_docs_" + sdf.format(new Date()) + ".txt";
+        try {
+            File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PersonalSpace");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            File file = new File(dir, fileName);
+            try (FileOutputStream fos = new FileOutputStream(file)) {
+                fos.write(data.getBytes());
+            }
+            file.setReadOnly();
+
+            showExportSuccessDialog(key, file);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Failed to save file.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void showExportSuccessDialog(String key, File file) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = this.getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_export, null);
+        builder.setView(dialogView);
+
+        TextView exportKeyTextView = dialogView.findViewById(R.id.export_key_textview);
+        TextView exportPathTextView = dialogView.findViewById(R.id.export_path_textview);
+        Button copyKeyButton = dialogView.findViewById(R.id.copy_key_button);
+        Button goToFleButton = dialogView.findViewById(R.id.go_to_file_button);
+
+        exportKeyTextView.setText(key);
+        exportPathTextView.setText("File saved to: "+file.getAbsolutePath());
+
+        final AlertDialog dialog = builder.create();
+
+        copyKeyButton.setOnClickListener(v -> {
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("Export Key", key);
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, "Key copied to clipboard", Toast.LENGTH_SHORT).show();
+        });
+
+        goToFleButton.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setDataAndType(Uri.fromFile(file), "*/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (intent.resolveActivity(getPackageManager()) != null) {
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, "No file manager found to handle this action", Toast.LENGTH_SHORT).show();
+            }
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+
+    private String generateRandomKey() {
+        Random random = new Random();
+        int number = random.nextInt(999999);
+        return String.format("%06d", number);
     }
 }

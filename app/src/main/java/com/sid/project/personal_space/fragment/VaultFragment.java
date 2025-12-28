@@ -109,6 +109,7 @@ public class VaultFragment extends Fragment {
             }
         }
 
+        allUserDocuments.sort(Comparator.comparing(VaultDocument::getTitle));
         adapter = new VaultAdapter(allUserDocuments, currentUser);
         vaultRecyclerView.setAdapter(adapter);
 
@@ -126,6 +127,7 @@ public class VaultFragment extends Fragment {
 
         ArrayAdapter<String> filterAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_dropdown_item_1line, new ArrayList<>(categories));
         filterSpinner.setAdapter(filterAdapter);
+        filterSpinner.setText(getString(R.string.all_categories), false);
         filterSpinner.setOnItemClickListener((parent, view, position, id) -> {
             String selectedCategory = (String) parent.getItemAtPosition(position);
             filterDocuments(selectedCategory);
@@ -141,6 +143,7 @@ public class VaultFragment extends Fragment {
 
         ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_dropdown_item_1line, sortOptions);
         sortSpinner.setAdapter(sortAdapter);
+        sortSpinner.setText(getString(R.string.sort_title_asc), false);
         sortSpinner.setOnItemClickListener((parent, view, position, id) -> {
             String selectedSort = (String) parent.getItemAtPosition(position);
             sortDocuments(selectedSort);
@@ -164,6 +167,8 @@ public class VaultFragment extends Fragment {
         List<VaultDocument> currentlyDisplayedDocs = new ArrayList<>();
         if (adapter != null) {
             currentlyDisplayedDocs.addAll(adapter.getDocuments());
+        } else {
+            currentlyDisplayedDocs.addAll(allUserDocuments);
         }
 
         if (sortOption.equals(getString(R.string.sort_date_asc))) {
@@ -176,7 +181,25 @@ public class VaultFragment extends Fragment {
             currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
         }
 
-        adapter = new VaultAdapter(currentlyDisplayedDocs, currentUser);
-        vaultRecyclerView.setAdapter(adapter);
+        if (adapter != null) {
+            adapter.updateDocuments(currentlyDisplayedDocs);
+        }
+    }
+
+    public List<VaultDocument> getSelectedDocuments() {
+        if (adapter != null) {
+            return adapter.getSelectedItems();
+        }
+        return new ArrayList<>();
+    }
+    
+    public boolean isInSelectMode() {
+        return adapter != null && adapter.isSelectMode();
+    }
+
+    public void clearSelection() {
+        if (adapter != null) {
+            adapter.clearSelection();
+        }
     }
 }
