@@ -241,5 +241,6 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
 
         cacheManager.saveData("vault_documents", encryptedDocs);
         refreshVaultData();
+        onSelectionChanged(0);
     }
 }
