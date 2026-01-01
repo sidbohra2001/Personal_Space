@@ -160,7 +160,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
                 fabExportEntry.setVisibility(View.GONE);
                 fabDeleteEntry.setVisibility(View.GONE);
             } else if (itemId == R.id.navigation_settings) {
-                selectedFragment = new SettingsFragment();
+                selectedFragment = SettingsFragment.newInstance(user);
                 fabAddEntry.setVisibility(View.GONE);
                 fabImportEntry.setVisibility(View.GONE);
                 fabExportEntry.setVisibility(View.GONE);

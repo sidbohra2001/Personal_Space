@@ -1,0 +1,23 @@
+<resources>
+    <style name="CustomAlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/slate_card_background</item>
+        <item name="android:textColor">@color/slate_text_primary</item>
+        <item name="android:textColorPrimary">@color/slate_text_primary</item>
+        <item name="android:windowTitleStyle">@style/CustomWindowTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/CustomPositiveButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/CustomNegativeButton</item>
+    </style>
+
+    <style name="CustomWindowTitle">
+        <item name="android:textColor">@color/slate_text_primary</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="CustomPositiveButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/slate_accent_blue</item>
+    </style>
+
+    <style name="CustomNegativeButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/slate_accent_blue</item>
+    </style>
+</resources>
