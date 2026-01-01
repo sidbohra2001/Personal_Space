@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.view.LayoutInflater;
@@ -41,6 +42,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
@@ -241,11 +243,13 @@ public class ViewVaultDocument extends AppCompatActivity {
     }
 
     private File saveEncryptedDataToFile(String encryptedData) throws IOException {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
+        String fileName = "vault_export_1_docs_" + sdf.format(new Date()) + ".txt";
         File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PersonalSpace");
         if (!dir.exists()) {
             dir.mkdirs();
         }
-        File file = new File(dir, document.getTitle().replaceAll("[\\/:*?\"<>|]", "_") + ".txt");
+        File file = new File(dir, fileName);
         try (FileOutputStream fos = new FileOutputStream(file)) {
             fos.write(encryptedData.getBytes());
         }
@@ -257,12 +261,15 @@ public class ViewVaultDocument extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         LayoutInflater inflater = this.getLayoutInflater();
         View dialogView = inflater.inflate(R.layout.dialog_export, null);
-        builder.setView(dialogView);
+        builder.setView(dialogView)
+                .setCancelable(false);
 
         TextView keyTextView = dialogView.findViewById(R.id.export_key_textview);
         TextView pathTextView = dialogView.findViewById(R.id.export_path_textview);
         Button copyKeyButton = dialogView.findViewById(R.id.copy_key_button);
         Button goToButton = dialogView.findViewById(R.id.go_to_file_button);
+        TextView timerTextView = dialogView.findViewById(R.id.timer_textview);
+        Button okButton = dialogView.findViewById(R.id.ok_button);
 
         keyTextView.setText(key);
         pathTextView.setText("File saved to: " + file.getAbsolutePath());
@@ -294,8 +301,24 @@ public class ViewVaultDocument extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "No file manager found to handle this action", Toast.LENGTH_SHORT).show();
             }
-            dialog.dismiss();
+//            dialog.dismiss();
         });
+
+        timerTextView.setVisibility(View.VISIBLE);
+        okButton.setVisibility(View.VISIBLE);
+
+        new CountDownTimer(3000, 1000) {
+            public void onTick(long millisUntilFinished) {
+                timerTextView.setText("Please wait: " + millisUntilFinished / 1000);
+            }
+
+            public void onFinish() {
+                timerTextView.setVisibility(View.GONE);
+                okButton.setEnabled(true);
+            }
+        }.start();
+
+        okButton.setOnClickListener(v -> dialog.dismiss());
 
         dialog.show();
     }

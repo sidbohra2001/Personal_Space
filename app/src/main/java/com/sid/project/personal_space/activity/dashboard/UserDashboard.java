@@ -10,7 +10,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Environment;
+import android.os.Handler;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +20,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -36,6 +39,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.sid.project.personal_space.R;
+import com.sid.project.personal_space.WelcomeScreen;
 import com.sid.project.personal_space.activity.vault.CreateVaultDocument;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.fragment.ProfileFragment;
@@ -73,6 +77,8 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
     private ActivityResultLauncher<Intent> filePickerLauncher;
     private Uri selectedFileUri;
     private TextView selectedFilePathTextView;
+    private boolean doubleBackToExitPressedOnce = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,6 +95,24 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
 
         initializeViews();
         activityListeners();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (doubleBackToExitPressedOnce) {
+                    Intent intent = new Intent(getApplicationContext(), WelcomeScreen.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+
+                doubleBackToExitPressedOnce = true;
+                Toast.makeText(UserDashboard.this, "Press back again to logout", Toast.LENGTH_SHORT).show();
+
+                new Handler().postDelayed(() -> doubleBackToExitPressedOnce = false, 2000);
+            }
+        });
 
         filePickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -289,17 +313,31 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
             return;
         }
 
-        String key = generateRandomKey();
-        String jsonToEncrypt = new Gson().toJson(selectedDocuments);
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                super.onAuthenticationSucceeded(result);
+                String key = generateRandomKey();
+                String jsonToEncrypt = new Gson().toJson(selectedDocuments);
 
-        try {
-            String encryptedData = CryptoUtility.encrypt(jsonToEncrypt, key);
-            saveFileToDownloads(encryptedData, key, String.valueOf(selectedDocuments.size()));
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(this, "Export failed.", Toast.LENGTH_SHORT).show();
-        }
-        vaultFragment.clearSelection();
+                try {
+                    String encryptedData = CryptoUtility.encrypt(jsonToEncrypt, key);
+                    saveFileToDownloads(encryptedData, key, String.valueOf(selectedDocuments.size()));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(UserDashboard.this, "Export failed.", Toast.LENGTH_SHORT).show();
+                }
+                vaultFragment.clearSelection();
+            }
+        });
+
+        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle(getString(R.string.biometric_title))
+                .setSubtitle("Authenticate to export documents")
+                .setNegativeButtonText(getString(R.string.cancel))
+                .build();
+        biometricPrompt.authenticate(promptInfo);
     }
 
     private void saveFileToDownloads(String data, String key, String numberOfFiles) {
@@ -337,7 +375,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
                 fileUri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".provider", file);
             }
 
-            showExportSuccessDialog(key, fileUri);
+            showExportSuccessDialog(key, fileUri, fileName);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -345,19 +383,22 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
         }
     }
 
-    private void showExportSuccessDialog(String key, Uri fileUri) {
+    private void showExportSuccessDialog(String key, Uri fileUri, String fileName) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         LayoutInflater inflater = this.getLayoutInflater();
         View dialogView = inflater.inflate(R.layout.dialog_export, null);
-        builder.setView(dialogView);
+        builder.setView(dialogView)
+                .setCancelable(false); // Prevent dismissing on outside touch
 
         TextView exportKeyTextView = dialogView.findViewById(R.id.export_key_textview);
         TextView exportPathTextView = dialogView.findViewById(R.id.export_path_textview);
         Button copyKeyButton = dialogView.findViewById(R.id.copy_key_button);
         Button goToFleButton = dialogView.findViewById(R.id.go_to_file_button);
+        TextView timerTextView = dialogView.findViewById(R.id.timer_textview);
+        Button okButton = dialogView.findViewById(R.id.ok_button);
 
         exportKeyTextView.setText(key);
-        exportPathTextView.setText("File saved to Downloads/PersonalSpace");
+        exportPathTextView.setText("File saved to: Downloads/PersonalSpace/"+fileName);
 
         final AlertDialog dialog = builder.create();
 
@@ -369,16 +410,32 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
         });
 
         goToFleButton.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setDataAndType(fileUri, "text/plain");
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setDataAndType(fileUri, "*/*");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
             } else {
                 Toast.makeText(this, "No file manager found to handle this action", Toast.LENGTH_SHORT).show();
             }
-            dialog.dismiss();
+//            dialog.dismiss();
         });
+
+        timerTextView.setVisibility(View.VISIBLE);
+        okButton.setVisibility(View.VISIBLE);
+
+        new CountDownTimer(3000, 1000) {
+            public void onTick(long millisUntilFinished) {
+                timerTextView.setText("Please wait: " + millisUntilFinished / 1000);
+            }
+
+            public void onFinish() {
+                timerTextView.setVisibility(View.GONE);
+                okButton.setEnabled(true);
+            }
+        }.start();
+
+        okButton.setOnClickListener(v -> dialog.dismiss());
 
         dialog.show();
     }
