@@ -97,4 +97,6 @@
     <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
     <string name="vault_no_documents_prompt">No documents found. Create or import a new document to get started.</string>
     <string name="export_dialog_note">Note: Use the above Decryption Key while importing the document.</string>
+    <string name="doc_title_helper_text">Title should be able to help you identify document without opening:\nBank Credential - Self/Wife OR\nGmail Credential - Self/Wife</string>
+    <string name="doc_category_helper_text">Category should be able to help you categorize document:\nBank OR\nSocials OR\nPersonal</string>
 </resources>

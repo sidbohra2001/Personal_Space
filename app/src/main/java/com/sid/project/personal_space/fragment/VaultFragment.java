@@ -99,6 +99,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     public void onResume() {
         super.onResume();
         loadAndDisplayVaultDocuments();
+        clearSelection();
     }
 
     public void refreshVaultData() {

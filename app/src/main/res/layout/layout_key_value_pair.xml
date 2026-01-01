@@ -19,6 +19,7 @@
             android:id="@+id/key_edit_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:inputType="textCapCharacters"
             android:textColor="@color/slate_text_primary" />
     </com.google.android.material.textfield.TextInputLayout>
 

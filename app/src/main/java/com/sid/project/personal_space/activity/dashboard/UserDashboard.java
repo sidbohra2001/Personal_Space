@@ -127,6 +127,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
 
         if (savedInstanceState == null) {
             loadFragment(ProfileFragment.newInstance(user));
+            bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
             fabAddEntry.setVisibility(View.GONE);
             fabImportEntry.setVisibility(View.GONE);
             fabExportEntry.setVisibility(View.GONE);

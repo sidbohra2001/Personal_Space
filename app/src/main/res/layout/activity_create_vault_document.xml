@@ -49,6 +49,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/title_hint"
+                app:helperText="@string/doc_title_helper_text"
+                app:helperTextTextColor="@color/blue_500"
                 android:textColorHint="@color/slate_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -65,6 +67,8 @@
                 android:layout_marginTop="16dp"
                 android:hint="@string/category_hint"
                 app:endIconTint="@color/slate_text_secondary"
+                app:helperText="@string/doc_category_helper_text"
+                app:helperTextTextColor="@color/blue_500"
                 android:textColorHint="@color/slate_text_secondary">
 
                 <AutoCompleteTextView
