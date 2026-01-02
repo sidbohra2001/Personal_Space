@@ -87,7 +87,7 @@ Sign In Now</string>
     <string name="document_deleted_success">Document deleted successfully.</string>
     <string name="edit_document_title">Edit Document</string>
     <string name="edit_document_subheading">Please only enter the new data in the value section for the existing keys
-If you want to remove an entry you can use the 'X' icon</string>
+If you want to remove an entry you can use the \'X\' icon</string>
     <string name="cancel">Cancel</string>
     <string name="date_of_birth">Date of Birth</string>
     <string name="profile_dob_label">DOB:</string>
