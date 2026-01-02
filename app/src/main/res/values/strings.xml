@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">Personal Space</string>
     <string name="welcome_text">Welcome To</string>
-    <string name="welcome_screen_app_name">PERSONAL\nSPACE</string>
+    <string name="welcome_screen_app_name">PERSONAL
+SPACE</string>
     <string name="welcome_screen_log_in">LOG IN</string>
     <string name="welcome_screen_create_account">CREATE ACCOUNT</string>
     <string name="image_description">Image Description</string>
@@ -12,8 +13,10 @@
     <string name="enter_email_phone">Enter Your Email/Phone</string>
     <string name="enter_password">Enter Your Password</string>
     <string name="set_pin">Set A 4-Digit PIN</string>
-    <string name="log_in_already_logged_in">Already Logged In?\nSelect User and Enter the PIN</string>
-    <string name="log_in_not_already_logged_in">Not Logged In?\nSign In Now</string>
+    <string name="log_in_already_logged_in">Already Logged In?
+Select User and Enter the PIN</string>
+    <string name="log_in_not_already_logged_in">Not Logged In?
+Sign In Now</string>
     <string name="create_account_username_hint">Enter User Name</string>
     <string name="create_account_email_hint">Enter Email</string>
     <string name="create_account_mobile_hint">Enter Mobile Number</string>
@@ -83,7 +86,8 @@
     <string name="delete_confirmation_message">Are you sure you want to permanently delete this document?</string>
     <string name="document_deleted_success">Document deleted successfully.</string>
     <string name="edit_document_title">Edit Document</string>
-    <string name="edit_document_subheading">Please only enter the new data in the value section for the existing keys\nIf you want to remove an entry you can use the \'X\' icon</string>
+    <string name="edit_document_subheading">Please only enter the new data in the value section for the existing keys
+If you want to remove an entry you can use the 'X' icon</string>
     <string name="cancel">Cancel</string>
     <string name="date_of_birth">Date of Birth</string>
     <string name="profile_dob_label">DOB:</string>
@@ -97,6 +101,29 @@
     <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
     <string name="vault_no_documents_prompt">No documents found. Create or import a new document to get started.</string>
     <string name="export_dialog_note">Note: Use the above Decryption Key while importing the document.</string>
-    <string name="doc_title_helper_text">Title should be able to help you identify document without opening:\nBank Credential - Self/Wife OR\nGmail Credential - Self/Wife</string>
-    <string name="doc_category_helper_text">Category should be able to help you categorize document:\nBank OR\nSocials OR\nPersonal</string>
+    <string name="doc_title_helper_text">Title should be able to help you identify document without opening:
+Bank Credential - Self/Wife OR
+Gmail Credential - Self/Wife</string>
+    <string name="doc_category_helper_text">Category should be able to help you categorize document:
+Bank OR
+Socials OR
+Personal</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_security_header">Security</string>
+    <string name="settings_reset_pin_button">Reset PIN</string>
+    <string name="settings_reset_password_button">Reset Password</string>
+    <string name="settings_account_header">Account</string>
+    <string name="settings_logout_button">Logout</string>
+    <string name="settings_sign_out_button">Sign Out</string>
+    <string name="settings_delete_account_button">Delete Account</string>
+
+    <!-- Reset PIN Dialog -->
+    <string name="reset_pin_title">Reset PIN</string>
+    <string name="reset_pin_hint">Enter new 4-digit PIN</string>
+
+    <!-- Reset Password Dialog -->
+    <string name="reset_password_title">Reset Password</string>
+    <string name="reset_password_new_password_hint">Enter new password</string>
+    <string name="reset_password_confirm_password_hint">Confirm new password</string>
 </resources>

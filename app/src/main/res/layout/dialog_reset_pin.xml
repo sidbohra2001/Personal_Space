@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Reset PIN"
+        android:text="@string/reset_pin_title"
         android:textColor="@color/slate_text_primary"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -20,13 +20,16 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         app:passwordToggleEnabled="true"
+        app:hintTextColor="@color/slate_text_secondary"
+        app:passwordToggleTint="@color/slate_text_secondary"
         android:textColorHint="@color/slate_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/pin_edit_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter new 4-digit PIN"
+            android:hint="@string/reset_pin_hint"
+            android:backgroundTint="@color/slate_card_background"
             android:inputType="numberPassword"
             android:maxLength="4"
             android:textColor="@color/slate_text_primary" />
