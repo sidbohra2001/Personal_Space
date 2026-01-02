@@ -105,6 +105,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:text="@string/add_pair_button"
+                android:textColor="@color/yellow_600"
+                app:iconTint="@color/yellow_600"
                 app:icon="@android:drawable/ic_input_add" />
 
         </LinearLayout>
@@ -129,6 +131,7 @@
             android:layout_marginEnd="@dimen/create_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/reset_button"
+            android:backgroundTint="@color/red_900"
             android:textColor="@color/slate_text_primary" />
 
         <com.google.android.material.button.MaterialButton
@@ -138,6 +141,7 @@
             android:layout_marginStart="@dimen/create_vault_doc_button_margin_start"
             android:layout_weight="1"
             android:text="@string/save_button"
+            android:backgroundTint="@color/green_900"
             android:textColor="@color/white" />
     </LinearLayout>
 

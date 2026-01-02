@@ -101,19 +101,17 @@ If you want to remove an entry you can use the \'X\' icon</string>
     <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
     <string name="vault_no_documents_prompt">No documents found. Create or import a new document to get started.</string>
     <string name="export_dialog_note">Note: Use the above Decryption Key while importing the document.</string>
-    <string name="doc_title_helper_text">Title should be able to help you identify document without opening, examples\n
+    <string name="doc_title_helper_text">Title should be able to help you identify document without opening, eg\n
 Bank Credential - Self/Wife OR\n
 Gmail Credential - Self/Wife</string>
-    <string name="doc_category_helper_text">Category should be able to help you categorize document, examples\n
-Bank OR\n
-Socials OR
-Personal</string>
+    <string name="doc_category_helper_text">Category should be able to help you categorize document, eg\n
+Bank OR Govt OR Personal</string>
     <string name="welcome_screen_data_warning">
         <b>1.</b> Never <b>"CLEAR DATA"</b> for this app from Phone Settings, it will <b>destroy</b> all your information on this app.\n
-        <b>2.</b>  You can safely <b>"CLEAR CACHE"</b>.\n
-        <b>3.</b>  This app is completely offline.\n
-        <b>4.</b>  Even though if you want to persist your documents it is advised to <b>Export</b> them first.\n
-        <b>5.</b>  Note the <b>Decryption key</b>, in that way you can always get back you data via the app.
+        <b>2.</b> You can safely <b>"CLEAR CACHE"</b>.\n
+        <b>3.</b> This app is completely offline.\n
+        <b>4.</b> Even though if you want to persist your documents it is advised to <b>Export</b> them first.\n
+        <b>5.</b> Note the <b>Decryption key</b>, in that way you can always get back you data via the app.
     </string>
 
     <!-- Settings Screen -->
@@ -133,4 +131,10 @@ Personal</string>
     <string name="reset_password_title">Reset Password</string>
     <string name="reset_password_new_password_hint">Enter new password</string>
     <string name="reset_password_confirm_password_hint">Confirm new password</string>
+
+    <string name="username_helper_text">example: John Doe</string>
+    <string name="email_helper_text">example: johndoe@gmail.com</string>
+    <string name="mobile_helper_text">example: 1234567890</string>
+    <string name="dob_helper_text">example: 01/01/2001 (dd/mm/yyyy)</string>
+    <string name="password_helper_text">At least 8 characters long\n1 Uppercase letter (A-Z)\n1 Lowercase letter(a-z)\n1 Number (0-9)\n1 Special character (#,$,!,@)</string>
 </resources>

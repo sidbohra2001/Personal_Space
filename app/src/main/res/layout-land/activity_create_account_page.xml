@@ -66,6 +66,8 @@
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
                             android:hint="@string/create_account_username_hint"
+                            app:helperText="@string/username_helper_text"
+                            app:helperTextTextColor="@color/slate_accent_blue"
                             android:textColorHint="@color/slate_text_secondary">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -84,6 +86,8 @@
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:hint="@string/create_account_email_hint"
+                            app:helperText="@string/email_helper_text"
+                            app:helperTextTextColor="@color/slate_accent_blue"
                             android:textColorHint="@color/slate_text_secondary">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -110,6 +114,8 @@
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
                             android:hint="@string/create_account_mobile_hint"
+                            app:helperText="@string/mobile_helper_text"
+                            app:helperTextTextColor="@color/slate_accent_blue"
                             android:textColorHint="@color/slate_text_secondary">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -131,6 +137,8 @@
                             android:hint="@string/date_of_birth"
                             app:startIconDrawable="@drawable/ic_calendar"
                             app:startIconTint="@color/slate_text_secondary"
+                            app:helperText="@string/dob_helper_text"
+                            app:helperTextTextColor="@color/slate_accent_blue"
                             android:textColorHint="@color/slate_text_secondary">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -161,6 +169,8 @@
                             android:hint="@string/create_account_password_hint"
                             android:textColorHint="@color/slate_text_secondary"
                             app:passwordToggleEnabled="true"
+                            app:helperText="@string/password_helper_text"
+                            app:helperTextTextColor="@color/slate_accent_blue"
                             app:passwordToggleTint="@color/slate_text_secondary">
 
                             <com.google.android.material.textfield.TextInputEditText
