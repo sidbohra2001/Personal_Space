@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/slate_dark_background"
+    android:fillViewport="true"
+    tools:context=".fragment.ProfileFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/profile_padding">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/profile_image"
+                android:layout_width="@dimen/profile_image_size"
+                android:layout_height="@dimen/profile_image_size"
+                android:src="@drawable/ic_profile"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView" />
+
+            <TextView
+                android:id="@+id/profile_username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/profile_username_margin_top"
+                android:textColor="@color/slate_text_primary"
+                android:textSize="@dimen/profile_username_text_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/profile_card_margin_top"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/slate_card_background"
+            app:cardCornerRadius="@dimen/profile_card_corner_radius">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/profile_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_icon_size"
+                        android:layout_height="@dimen/profile_icon_size"
+                        android:src="@drawable/ic_profile" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_label_margin_start"
+                        android:text="@string/profile_user_id_label"
+                        android:textColor="@color/slate_text_primary"
+                        android:textSize="@dimen/profile_label_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profile_user_id"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_value_margin_start"
+                        android:layout_weight="1"
+                        android:textColor="@color/slate_text_secondary"
+                        android:textSize="@dimen/profile_value_text_size" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/profile_field_margin_top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_icon_size"
+                        android:layout_height="@dimen/profile_icon_size"
+                        android:src="@drawable/ic_email" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_label_margin_start"
+                        android:text="@string/profile_email_label"
+                        android:textColor="@color/slate_text_primary"
+                        android:textSize="@dimen/profile_label_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profile_email"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_value_margin_start"
+                        android:layout_weight="1"
+                        android:textColor="@color/slate_text_secondary"
+                        android:textSize="@dimen/profile_value_text_size" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/profile_field_margin_top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_icon_size"
+                        android:layout_height="@dimen/profile_icon_size"
+                        android:src="@drawable/ic_phone" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_label_margin_start"
+                        android:text="@string/profile_mobile_label"
+                        android:textColor="@color/slate_text_primary"
+                        android:textSize="@dimen/profile_label_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profile_mobile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_value_margin_start"
+                        android:layout_weight="1"
+                        android:textColor="@color/slate_text_secondary"
+                        android:textSize="@dimen/profile_value_text_size" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/profile_field_margin_top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_icon_size"
+                        android:layout_height="@dimen/profile_icon_size"
+                        android:src="@drawable/ic_calendar" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_label_margin_start"
+                        android:text="@string/profile_dob_label"
+                        android:textColor="@color/slate_text_primary"
+                        android:textSize="@dimen/profile_label_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profile_dob"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_value_margin_start"
+                        android:layout_weight="1"
+                        android:textColor="@color/slate_text_secondary"
+                        android:textSize="@dimen/profile_value_text_size" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/profile_field_margin_top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_icon_size"
+                        android:layout_height="@dimen/profile_icon_size"
+                        android:src="@drawable/ic_age" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_label_margin_start"
+                        android:text="@string/profile_age_label"
+                        android:textColor="@color/slate_text_primary"
+                        android:textSize="@dimen/profile_label_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profile_age"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/profile_value_margin_start"
+                        android:layout_weight="1"
+                        android:textColor="@color/slate_text_secondary"
+                        android:textSize="@dimen/profile_value_text_size" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

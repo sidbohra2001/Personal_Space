@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="@dimen/vault_padding">
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.App.ExposedDropdownMenu"
@@ -41,7 +41,7 @@
                 style="@style/Widget.App.ExposedDropdownMenu"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="@dimen/filter_menu_margin_start"
                 android:layout_weight="1"
                 app:endIconTint="@color/slate_text_secondary"
                 android:textColorHint="@color/slate_text_secondary"
@@ -66,7 +66,7 @@
             android:text="@string/vault_instruction_hold_to_select"
             android:textColor="@color/slate_text_secondary"
             android:gravity="center_horizontal"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginBottom="@dimen/vault_instruction_margin_bottom"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/vault_recycler_view"
@@ -83,9 +83,9 @@
         android:layout_gravity="center"
         android:text="@string/vault_no_documents_prompt"
         android:textColor="@color/slate_text_secondary"
-        android:textSize="16sp"
+        android:textSize="@dimen/no_documents_text_size"
         tools:visibility="visible"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginHorizontal="@dimen/no_documents_text_margin_horizontal"
         android:gravity="center"
         android:visibility="gone" />
 

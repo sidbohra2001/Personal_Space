@@ -11,7 +11,7 @@
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="@dimen/view_vault_doc_scrollview_margin_bottom"
         app:layout_constraintBottom_toTopOf="@+id/bottom_button_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/view_vault_doc_linearlayout_padding">
 
             <TextView
                 android:id="@+id/view_document_title"
@@ -29,53 +29,49 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textColor="@color/slate_text_primary"
-                android:textSize="24sp"
+                android:textSize="@dimen/view_vault_doc_title_text_size"
                 android:textStyle="bold"
                 tools:text="Document Title" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/view_document_category"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
+                android:layout_gravity="center"
+                android:textColor="@color/slate_accent_teal"
+                android:textSize="@dimen/view_vault_doc_category_text_size"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                tools:text="CATEGORY" />
 
-                <TextView
-                    android:id="@+id/view_document_creation_date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:textColor="@color/slate_text_secondary"
-                    android:textSize="12sp"
-                    tools:text="Created: 2024-01-01" />
+            <TextView
+                android:id="@+id/view_document_creation_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/slate_text_secondary"
+                android:textSize="@dimen/view_vault_doc_date_text_size"
+                tools:text="Created: 2024-01-01" />
 
-                <TextView
-                    android:id="@+id/view_document_category"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
-                    android:textColor="@color/slate_accent_teal"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:text="CATEGORY" />
-
-            </RelativeLayout>
 
             <TextView
                 android:id="@+id/view_document_doc_id"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/view_vault_doc_id_margin_top"
                 android:gravity="center"
                 android:textColor="@color/slate_text_secondary"
-                android:textSize="10sp"
+                android:textSize="@dimen/view_vault_doc_id_text_size"
                 tools:text="DOC_1234-5678" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/view_vault_doc_header_margin_top"
                 android:background="@color/slate_card_background"
                 android:orientation="horizontal"
-                android:padding="8dp">
+                android:padding="@dimen/view_vault_doc_header_padding">
 
                 <TextView
                     android:layout_width="0dp"
@@ -95,7 +91,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="48dp"
+                    android:layout_width="@dimen/view_vault_doc_header_icon_width"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/view_header"
@@ -103,7 +99,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="48dp"
+                    android:layout_width="@dimen/view_vault_doc_header_icon_width"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/copy_header"
@@ -124,8 +120,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
+        android:paddingHorizontal="@dimen/view_vault_doc_bottom_container_padding_horizontal"
+        android:paddingVertical="@dimen/view_vault_doc_bottom_container_padding_vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -135,7 +131,7 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_marginEnd="@dimen/view_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/delete_button"
             android:textColor="@color/red_800" />
@@ -145,8 +141,8 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginStart="@dimen/view_vault_doc_button_margin_start"
+            android:layout_marginEnd="@dimen/view_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/export_button"
             android:textColor="@color/slate_accent_blue" />
@@ -155,7 +151,7 @@
             android:id="@+id/edit_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/view_vault_doc_button_margin_start"
             android:layout_weight="1"
             android:text="@string/edit_button"
             android:textColor="@color/white" />

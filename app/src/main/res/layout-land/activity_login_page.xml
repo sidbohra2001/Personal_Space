@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/login_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/slate_dark_background"
+    tools:context=".activity.login.LoginPage">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/log_in_heading"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/login_heading_margin_horizontal"
+        android:layout_marginTop="@dimen/login_heading_margin_top"
+        android:gravity="center"
+        android:text="@string/log_in_underlined"
+        android:textColor="@color/slate_text_primary"
+        android:textSize="@dimen/login_heading_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/login_scrollview_margin_top"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/log_in_heading">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:paddingHorizontal="@dimen/login_linearlayout_padding_horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/log_in_pin_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/login_card_margin_top"
+                android:layout_weight="1"
+                app:cardCornerRadius="@dimen/login_card_corner_radius">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/slate_card_background"
+                    android:orientation="vertical"
+                    android:padding="@dimen/login_card_padding">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_card_title_margin_top"
+                        android:gravity="center"
+                        android:text="@string/log_in_already_logged_in"
+                        android:textColor="@color/slate_text_primary"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/select_user_spinner_layout"
+                        style="@style/Widget.App.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_spinner_layout_margin_top"
+                        android:hint="@string/select_user"
+                        android:textColorHint="@color/slate_text_secondary"
+                        app:endIconTint="@color/slate_text_secondary">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/select_user_spinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/slate_card_background"
+                            android:inputType="none"
+                            android:labelFor="@+id/select_user_spinner_layout"
+                            android:textColor="@color/slate_text_primary" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/pin_input_layout"
+                        style="@style/Widget.App.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_input_layout_margin_top"
+                        android:hint="@string/enter_pin"
+                        android:textColorHint="@color/slate_text_secondary"
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/pin_input_edit_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberPassword"
+                            android:maxLength="4"
+                            android:textColor="@color/slate_text_primary" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/login_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_button_margin_top"
+                        android:backgroundTint="@color/slate_accent_blue"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/log_in"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="@dimen/login_card_corner_radius"
+                        app:rippleColor="@color/slate_accent_teal" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/register_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/login_card_margin_top"
+                android:layout_weight="1"
+                app:cardCornerRadius="@dimen/login_card_corner_radius">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/slate_card_background"
+                    android:orientation="vertical"
+                    android:padding="@dimen/login_card_padding">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_card_title_margin_top"
+                        android:gravity="center"
+                        android:text="@string/log_in_not_already_logged_in"
+                        android:textColor="@color/slate_text_primary"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.App.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_spinner_layout_margin_top"
+                        android:hint="@string/enter_email_phone"
+                        android:textColorHint="@color/slate_text_secondary">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/user_email_phone_edit_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:textColor="@color/slate_text_primary" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.App.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_input_layout_margin_top"
+                        android:hint="@string/enter_password"
+                        android:textColorHint="@color/slate_text_secondary"
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/user_password_edit_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:textColor="@color/slate_text_primary" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.App.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_input_layout_margin_top"
+                        android:hint="@string/set_pin"
+                        android:textColorHint="@color/slate_text_secondary"
+                        app:passwordToggleEnabled="true"
+                        app:passwordToggleTint="@color/slate_text_secondary">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/user_pin_edit_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberPassword"
+                            android:maxLength="4"
+                            android.textColor="@color/slate_text_primary" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/signin_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/login_button_margin_top"
+                        android:backgroundTint="@color/slate_accent_blue"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/sign_in"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="@dimen/login_card_corner_radius"
+                        app:rippleColor="@color/slate_accent_teal" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

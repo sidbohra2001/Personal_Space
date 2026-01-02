@@ -11,7 +11,7 @@
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="@dimen/create_vault_doc_scrollview_margin_bottom"
         app:layout_constraintBottom_toTopOf="@+id/bottom_button_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/create_vault_doc_linearlayout_padding">
 
             <TextView
                 android:id="@+id/create_document_heading"
@@ -30,28 +30,28 @@
                 android:gravity="center"
                 android:text="@string/create_document_heading"
                 android:textColor="@color/slate_text_primary"
-                android:textSize="24sp"
+                android:textSize="@dimen/create_vault_doc_heading_text_size"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/create_document_subheading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/create_vault_doc_subheading_margin_top"
                 android:gravity="center"
                 android:text="@string/create_document_subheading"
                 android:textColor="@color/slate_text_secondary"
-                android:textSize="16sp" />
+                android:textSize="@dimen/create_vault_doc_subheading_text_size" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.App.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/create_vault_doc_input_margin_top"
                 android:hint="@string/title_hint"
+                android:textColorHint="@color/slate_text_secondary"
                 app:helperText="@string/doc_title_helper_text"
-                app:helperTextTextColor="@color/blue_500"
-                android:textColorHint="@color/slate_text_secondary">
+                app:helperTextTextColor="@color/blue_500">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/title_edit_text"
@@ -64,12 +64,12 @@
                 style="@style/Widget.App.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/create_vault_doc_input_margin_top"
                 android:hint="@string/category_hint"
+                android:textColorHint="@color/slate_text_secondary"
                 app:endIconTint="@color/slate_text_secondary"
                 app:helperText="@string/doc_category_helper_text"
-                app:helperTextTextColor="@color/blue_500"
-                android:textColorHint="@color/slate_text_secondary">
+                app:helperTextTextColor="@color/blue_500">
 
                 <AutoCompleteTextView
                     android:id="@+id/category_spinner"
@@ -82,7 +82,7 @@
                 android:id="@+id/key_value_pairs_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/create_vault_doc_key_value_container_margin_top"
                 android:orientation="vertical">
 
                 <include layout="@layout/layout_key_value_pair" />
@@ -106,8 +106,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
+        android:paddingHorizontal="@dimen/create_vault_doc_bottom_container_padding_horizontal"
+        android:paddingVertical="@dimen/create_vault_doc_bottom_container_padding_vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -117,7 +117,7 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="@dimen/create_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/reset_button"
             android:textColor="@color/slate_text_primary" />
@@ -126,7 +126,7 @@
             android:id="@+id/save_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/create_vault_doc_button_margin_start"
             android:layout_weight="1"
             android:text="@string/save_button"
             android:textColor="@color/white" />

@@ -1,86 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:background="@color/slate_card_background">
-
-    <TextView
-        android:id="@+id/dialog_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/import_dialog_title"
-        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-        android:textColor="@color/slate_text_primary"
-        android:layout_marginBottom="16dp"/>
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/decryption_key_layout"
-        style="@style/Widget.App.TextInputLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/decryption_key_hint"
-        app:endIconMode="password_toggle"
-        app:endIconTint="@color/slate_text_secondary"
-        android:textColorHint="@color/slate_text_secondary">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/decryption_key_edit_text"
-            android:layout_width="match_parent"
-            android:textColor="@color/slate_text_primary"
-            android:layout_height="wrap_content"
-            android:inputType="textPassword" />
-
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/select_file_button"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/select_file_button_text"
-        android:textColor="@color/slate_text_primary"
-        app:iconTint="@color/slate_text_primary"
-        android:backgroundTint="@color/slate_accent_blue"
-        app:icon="@android:drawable/ic_menu_upload" />
-
-    <TextView
-        android:id="@+id/selected_file_path"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/slate_text_secondary"
-        android:text="@string/no_file_selected_text" />
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="24dp">
+        android:background="@color/slate_card_background"
+        android:orientation="vertical"
+        android:padding="@dimen/import_dialog_padding">
+
+        <TextView
+            android:id="@+id/dialog_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/import_dialog_title_margin_bottom"
+            android:text="@string/import_dialog_title"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+            android:textColor="@color/slate_text_primary" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/decryption_key_layout"
+            style="@style/Widget.App.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/decryption_key_hint"
+            android:textColorHint="@color/slate_text_secondary"
+            app:endIconMode="password_toggle"
+            app:endIconTint="@color/slate_text_secondary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/decryption_key_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:textColor="@color/slate_text_primary" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/cancel_button"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="0dp"
+            android:id="@+id/select_file_button"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/red_500"
-            android:layout_weight="1"
+            android:layout_marginTop="@dimen/import_select_file_button_margin_top"
+            android:backgroundTint="@color/slate_accent_blue"
+            android:text="@string/select_file_button_text"
             android:textColor="@color/slate_text_primary"
-            android:text="@string/cancel" />
+            app:icon="@android:drawable/ic_menu_upload"
+            app:iconTint="@color/slate_text_primary" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/import_button"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/selected_file_path"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="@color/slate_accent_teal"
-            android:textColor="@color/slate_text_primary"
-            android:layout_weight="1"
-            android:text="@string/import_button" />
+            android:layout_marginTop="@dimen/import_selected_file_path_margin_top"
+            android:text="@string/no_file_selected_text"
+            android:textColor="@color/slate_text_secondary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/import_buttons_layout_margin_top"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel_button"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@color/red_500"
+                android:text="@string/cancel"
+                android:textColor="@color/slate_text_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/import_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/import_button_margin_start"
+                android:layout_weight="1"
+                android:backgroundTint="@color/slate_accent_teal"
+                android:text="@string/import_button"
+                android:textColor="@color/slate_text_primary" />
+
+        </LinearLayout>
 
     </LinearLayout>
-
-</LinearLayout>
+</ScrollView>

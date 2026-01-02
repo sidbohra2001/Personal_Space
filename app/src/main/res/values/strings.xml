@@ -101,14 +101,20 @@ If you want to remove an entry you can use the \'X\' icon</string>
     <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
     <string name="vault_no_documents_prompt">No documents found. Create or import a new document to get started.</string>
     <string name="export_dialog_note">Note: Use the above Decryption Key while importing the document.</string>
-    <string name="doc_title_helper_text">Title should be able to help you identify document without opening:
-Bank Credential - Self/Wife OR
+    <string name="doc_title_helper_text">Title should be able to help you identify document without opening, examples\n
+Bank Credential - Self/Wife OR\n
 Gmail Credential - Self/Wife</string>
-    <string name="doc_category_helper_text">Category should be able to help you categorize document:
-Bank OR
+    <string name="doc_category_helper_text">Category should be able to help you categorize document, examples\n
+Bank OR\n
 Socials OR
 Personal</string>
-    <string name="welcome_screen_data_warning">Never "CLEAR DATA" for this app from Phone Settings, you can "CLEAR CACHE" but clearing data will destroy all your information on this app since this app is completely offline. Even though if you want to persist your documents it is adviced to Export them first, note the decryption key, in that way you can always get back you data via the app.</string>
+    <string name="welcome_screen_data_warning">
+        <b>1.</b> Never <b>"CLEAR DATA"</b> for this app from Phone Settings, it will <b>destroy</b> all your information on this app.\n
+        <b>2.</b>  You can safely <b>"CLEAR CACHE"</b>.\n
+        <b>3.</b>  This app is completely offline.\n
+        <b>4.</b>  Even though if you want to persist your documents it is advised to <b>Export</b> them first.\n
+        <b>5.</b>  Note the <b>Decryption key</b>, in that way you can always get back you data via the app.
+    </string>
 
     <!-- Settings Screen -->
     <string name="settings_security_header">Security</string>

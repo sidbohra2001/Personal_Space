@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/slate_card_background"
+        android:orientation="horizontal"
+        android:padding="@dimen/dialog_padding">
+
+        <TextView
+            android:id="@+id/export_key_textview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:background="@drawable/bg_key_text"
+            android:gravity="center"
+            android:padding="@dimen/export_key_padding"
+            android:textColor="@color/slate_text_primary"
+            android:textSize="@dimen/export_key_text_size"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/export_dialog_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/export_dialog_note_margin_top"
+                android:gravity="center"
+                android:text="@string/export_dialog_note"
+                android:textColor="@color/slate_text_secondary"
+                android:textSize="@dimen/export_dialog_note_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/export_path_textview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/export_path_margin_top"
+                android:gravity="center"
+                android:textColor="@color/slate_text_secondary"
+                android:textSize="@dimen/export_path_text_size" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dialog_button_layout_margin_top"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/copy_key_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/dialog_button_margin_end"
+                    android:backgroundTint="@color/slate_accent_teal"
+                    android:text="@string/copy" />
+
+                <Button
+                    android:id="@+id/go_to_file_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/yellow_600"
+                    android:text="@string/go_to_file_button"
+                    android:textColor="@color/slate_dark_background" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/timer_margin_top"
+                android:gravity="center_vertical|center_horizontal"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/timer_textview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/timer_margin_end"
+                    android:textColor="@color/slate_text_secondary"
+                    android:textSize="@dimen/timer_text_size"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/ok_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/ok"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

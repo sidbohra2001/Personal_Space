@@ -1,5 +1,6 @@
 package com.sid.project.personal_space;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -40,6 +41,14 @@ public class WelcomeScreen extends AppCompatActivity {
         initializeResources();
         assignListeners();
         animateWelcomeScreen();
+
+        if(savedInstanceState == null){
+            new AlertDialog.Builder(this)
+                    .setTitle("Data Warning")
+                    .setMessage(R.string.welcome_screen_data_warning)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss())
+                    .show();
+        }
     }
 
     // ================================================ OVERRIDDEN METHODS =========================================================

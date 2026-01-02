@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".WelcomeScreen">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/slate_dark_background">
+
+        <LinearLayout
+            android:id="@+id/welcome_screen_logo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/welcome_screen_logo_margin_top"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_with_image"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_margin="@dimen/card_margin"
+                android:backgroundTint="@color/slate_card_background"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="@dimen/card_elevation">
+
+                <ImageView
+                    android:id="@+id/card_background_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/image_description"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/locker_icon" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/welcome_screen_app_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/welcome_screen_app_name_margin_horizontal"
+                android:gravity="center"
+                android:text="@string/welcome_screen_app_name"
+                android:textColor="@color/slate_text_primary"
+                android:textSize="@dimen/welcome_screen_app_name_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/welcome_screen_logo"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/welcome_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/welcome_text_margin_horizontal"
+                android:layout_marginTop="@dimen/welcome_text_margin_top"
+                android:gravity="center"
+                android:text="@string/welcome_text"
+                android:textColor="@color/slate_text_secondary"
+                android:textSize="@dimen/welcome_text_size"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/welcome_screen_log_in"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/welcome_screen_button_margin_horizontal"
+                android:layout_marginTop="@dimen/welcome_screen_button_margin_top"
+                android:backgroundTint="@color/slate_accent_blue"
+                android:paddingVertical="@dimen/welcome_screen_button_padding_vertical"
+                android:text="@string/welcome_screen_log_in"
+                android:textColor="@color/slate_text_primary"
+                android:textSize="@dimen/welcome_screen_button_text_size"
+                android:textStyle="bold"
+                app:cornerRadius="@dimen/welcome_screen_button_corner_radius"
+                app:rippleColor="@color/slate_accent_teal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/welcome_screen_create_account"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/welcome_screen_button_margin_horizontal"
+                android:layout_marginTop="@dimen/welcome_screen_button_margin_top"
+                android:paddingVertical="@dimen/welcome_screen_button_padding_vertical"
+                android:text="@string/welcome_screen_create_account"
+                android:textColor="@color/slate_accent_blue"
+                android:textSize="@dimen/welcome_screen_button_text_size"
+                android:textStyle="bold"
+                app:cornerRadius="@dimen/welcome_screen_button_corner_radius"
+                app:rippleColor="@color/slate_accent_teal"
+                app:strokeColor="@color/slate_accent_blue"
+                app:strokeWidth="2dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clear_all_data_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/clear_all_data_button_margin_horizontal"
+                android:layout_marginTop="@dimen/clear_all_data_button_margin_top"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="@color/red_800"
+                android:text="@string/clear_all_data"
+                android:textColor="@color/white"
+                android:visibility="gone" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
