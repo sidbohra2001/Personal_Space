@@ -114,7 +114,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/settings_delete_button_margin_top"
             android:text="@string/settings_delete_account_button"
-            android:textColor="@android:color/holo_red_light"
+            android:backgroundTint="@android:color/holo_red_light"
+            android:textColor="@color/slate_text_primary"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider" />
