@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Environment;
 import android.os.Handler;
+import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -268,6 +269,19 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
                     importedDocuments.add(importedDocument);
                 }
                 saveDocuments(importedDocuments);
+            }
+
+            if (selectedFileUri != null) {
+                try {
+                    if (DocumentsContract.deleteDocument(getContentResolver(), selectedFileUri)) {
+                        Toast.makeText(this, "Imported file deleted.", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Failed to delete imported file.", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Failed to delete imported file.", Toast.LENGTH_SHORT).show();
+                }
             }
 
         } catch (Exception e) {
