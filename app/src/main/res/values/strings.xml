@@ -108,6 +108,7 @@ Gmail Credential - Self/Wife</string>
 Bank OR
 Socials OR
 Personal</string>
+    <string name="welcome_screen_data_warning">Never "CLEAR DATA" for this app from Phone Settings, you can "CLEAR CACHE" but clearing data will destroy all your information on this app since this app is completely offline. Even though if you want to persist your documents it is adviced to Export them first, note the decryption key, in that way you can always get back you data via the app.</string>
 
     <!-- Settings Screen -->
     <string name="settings_security_header">Security</string>
