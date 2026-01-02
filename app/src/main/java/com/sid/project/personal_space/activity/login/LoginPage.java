@@ -46,7 +46,7 @@ public class LoginPage extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login_page);
          ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.login_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -167,7 +167,7 @@ public class LoginPage extends AppCompatActivity {
         User targetUser = userCache.stream().filter(user -> user.getEmail().equalsIgnoreCase(emailOrPhone) || user.getMobile().equalsIgnoreCase(emailOrPhone)).findFirst().orElse(null);
 
         if (targetUser == null) {
-            userEmailPhoneEditText.setError("User with this email not found");
+            userEmailPhoneEditText.setError("User with this email/phone not found");
             return;
         }
 

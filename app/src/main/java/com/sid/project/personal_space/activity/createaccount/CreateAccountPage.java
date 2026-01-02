@@ -40,7 +40,7 @@ public class CreateAccountPage extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_account_page);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.create_account_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -148,7 +148,7 @@ public class CreateAccountPage extends AppCompatActivity {
                     .setTitle("Confirm Account Creation")
                     .setMessage("Username: " + username + "\nEmail: " + email + "\nMobile: " + mobile)
                     .setPositiveButton("CONFIRM", (dialog, which) -> {
-                        User user = new User(UUID.randomUUID().toString(), username, email, mobile, selectedDate.getTime());
+                        User user = new User("USER_"+UUID.randomUUID().toString(), username, email, mobile, selectedDate.getTime());
                         UserPassword userPassword = new UserPassword(user.getUserId(), PasswordUtility.hashPassword(password));
 
                         List<User> userCache = cacheManager.getData("user_data", new TypeToken<List<User>>() {

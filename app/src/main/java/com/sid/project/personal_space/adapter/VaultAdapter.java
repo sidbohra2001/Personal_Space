@@ -149,7 +149,7 @@ public class VaultAdapter extends RecyclerView.Adapter<VaultAdapter.VaultViewHol
             if (isSelectMode) {
                 cardView.setCardBackgroundColor(
                         selectedItems.contains(document) ? 
-                                ContextCompat.getColor(itemView.getContext(), R.color.red_500) :
+                                ContextCompat.getColor(itemView.getContext(), R.color.green_900) :
                                 ContextCompat.getColor(itemView.getContext(), R.color.slate_card_background)
                 );
             } else {
