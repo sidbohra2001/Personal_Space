@@ -48,9 +48,9 @@
             android:layout_marginTop="@dimen/import_select_file_button_margin_top"
             android:backgroundTint="@color/slate_accent_blue"
             android:text="@string/select_file_button_text"
-            android:textColor="@color/slate_text_primary"
-            app:icon="@android:drawable/ic_menu_upload"
-            app:iconTint="@color/slate_text_primary" />
+            android:textColor="@color/white"
+            app:icon="@drawable/ic_import"
+            app:iconTint="@color/white" />
 
         <TextView
             android:id="@+id/selected_file_path"
@@ -74,7 +74,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="@color/red_500"
                 android:text="@string/cancel"
-                android:textColor="@color/slate_text_primary" />
+                android:textColor="@color/white" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/import_button"
@@ -84,7 +84,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="@color/slate_accent_teal"
                 android:text="@string/import_button"
-                android:textColor="@color/slate_text_primary" />
+                android:textColor="@color/white" />
 
         </LinearLayout>
 

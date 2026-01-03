@@ -68,7 +68,6 @@
 
                 <Button
                     android:id="@+id/go_to_file_button"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="@color/yellow_600"

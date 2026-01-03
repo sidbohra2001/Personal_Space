@@ -110,7 +110,6 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/welcome_screen_create_account"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/welcome_screen_button_margin_horizontal"

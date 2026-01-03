@@ -14,27 +14,22 @@
         <activity
             android:name=".activity.login.LoginPage"
             android:exported="false"
-            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activity.createaccount.CreateAccountPage"
             android:exported="false"
-            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activity.vault.CreateVaultDocument"
             android:exported="false"
-            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activity.vault.ViewVaultDocument"
             android:exported="false"
-            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activity.vault.EditVaultDocument"
             android:exported="false"
-            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activity.dashboard.UserDashboard"
@@ -43,8 +38,7 @@
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".WelcomeScreen"
-            android:exported="true"
-            android:configChanges="orientation|screenSize">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

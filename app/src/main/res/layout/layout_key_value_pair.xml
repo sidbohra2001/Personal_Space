@@ -43,7 +43,7 @@
         android:id="@+id/remove_pair_button"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:src="@drawable/ic_close"
+        android:src="@drawable/ic_delete"
         android:background="?attr/selectableItemBackgroundBorderless"
         app:tint="@color/red_800" />
 

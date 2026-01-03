@@ -11,11 +11,11 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:orientation="horizontal"
         android:padding="@dimen/profile_padding">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center_horizontal"
@@ -41,10 +41,10 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/profile_details_card"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/profile_card_margin_top"
-            android:layout_weight="1"
+            android:layout_weight="2"
             app:cardBackgroundColor="@color/slate_card_background"
             app:cardCornerRadius="@dimen/profile_card_corner_radius">
 
@@ -207,24 +207,26 @@
                         android:textColor="@color/slate_text_secondary"
                         android:textSize="@dimen/profile_value_text_size" />
                 </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/edit_profile_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:backgroundTint="@color/slate_accent_blue"
+                    android:text="@string/edit_profile"
+                    android:textColor="@color/white"
+                    app:cornerRadius="8dp"
+                    android:visibility="visible"
+                    tools:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/profile_details_card" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/edit_profile_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/slate_accent_blue"
-            android:text="@string/edit_profile"
-            android:textColor="@color/white"
-            app:cornerRadius="8dp"
-            android:visibility="visible"
-            tools:visibility="visible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/profile_details_card" />
+
     </LinearLayout>
 
 </ScrollView>

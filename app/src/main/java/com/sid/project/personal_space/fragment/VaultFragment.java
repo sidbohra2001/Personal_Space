@@ -136,6 +136,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
 
         setupFilterSpinner();
         setupSortSpinner();
+        clearSelection();
         applyFilterAndSort();
     }
 
@@ -166,6 +167,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     }
 
     private void applyFilterAndSort() {
+        clearSelection();
         String selectedCategory = filterSpinner.getText().toString();
         String selectedSort = sortSpinner.getText().toString();
 
@@ -250,6 +252,5 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
 
         cacheManager.saveData("vault_documents", encryptedDocs);
         refreshVaultData();
-        onSelectionChanged(0);
     }
 }

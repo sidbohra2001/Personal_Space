@@ -138,7 +138,13 @@
             android:layout_marginEnd="@dimen/view_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/delete_button"
-            android:textColor="@color/red_800" />
+            app:icon="@drawable/ic_delete"
+            android:textColor="@color/white"
+            app:iconGravity="start"
+            android:gravity="center_vertical|end"
+            app:iconPadding="5dp"
+            app:iconTint="@color/white"
+            android:backgroundTint="@color/red_800" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/export_button"
@@ -149,7 +155,13 @@
             android:layout_marginEnd="@dimen/view_vault_doc_button_margin_end"
             android:layout_weight="1"
             android:text="@string/export_button"
-            android:textColor="@color/slate_accent_blue" />
+            android:gravity="center_vertical|end"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/slate_accent_blue"
+            app:icon="@drawable/ic_export"
+            app:iconGravity="start"
+            app:iconTint="@color/white"
+            app:iconPadding="5dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/edit_button"
@@ -158,7 +170,13 @@
             android:layout_marginStart="@dimen/view_vault_doc_button_margin_start"
             android:layout_weight="1"
             android:text="@string/edit_button"
-            android:textColor="@color/white" />
+            android:textColor="@color/white"
+            android:gravity="center_vertical|end"
+            app:icon="@drawable/ic_edit"
+            app:iconGravity="start"
+            app:iconPadding="5dp"
+            app:iconTint="@color/white"
+            android:backgroundTint="@color/green_900"/>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
