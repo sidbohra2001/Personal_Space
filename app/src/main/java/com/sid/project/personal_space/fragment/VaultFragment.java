@@ -131,13 +131,12 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
             }
         }
 
-        allUserDocuments.sort(Comparator.comparing(VaultDocument::getTitle));
-        adapter = new VaultAdapter(allUserDocuments, currentUser, this);
+        adapter = new VaultAdapter(new ArrayList<>(), currentUser, this);
         vaultRecyclerView.setAdapter(adapter);
 
         setupFilterSpinner();
         setupSortSpinner();
-        updateVisibility();
+        applyFilterAndSort();
     }
 
     private void setupFilterSpinner() {
@@ -150,10 +149,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
         ArrayAdapter<String> filterAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_dropdown_item_1line, new ArrayList<>(categories));
         filterSpinner.setAdapter(filterAdapter);
         filterSpinner.setText(getString(R.string.all_categories), false);
-        filterSpinner.setOnItemClickListener((parent, view, position, id) -> {
-            String selectedCategory = (String) parent.getItemAtPosition(position);
-            filterDocuments(selectedCategory);
-        });
+        filterSpinner.setOnItemClickListener((parent, view, position, id) -> applyFilterAndSort());
     }
 
     private void setupSortSpinner() {
@@ -166,38 +162,34 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
         ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_dropdown_item_1line, sortOptions);
         sortSpinner.setAdapter(sortAdapter);
         sortSpinner.setText(getString(R.string.sort_title_asc), false);
-        sortSpinner.setOnItemClickListener((parent, view, position, id) -> {
-            String selectedSort = (String) parent.getItemAtPosition(position);
-            sortDocuments(selectedSort);
-        });
+        sortSpinner.setOnItemClickListener((parent, view, position, id) -> applyFilterAndSort());
     }
 
-    private void filterDocuments(String category) {
+    private void applyFilterAndSort() {
+        String selectedCategory = filterSpinner.getText().toString();
+        String selectedSort = sortSpinner.getText().toString();
+
         List<VaultDocument> filteredList;
-        if (category.equals(getString(R.string.all_categories))) {
+        if (selectedCategory.equals(getString(R.string.all_categories))) {
             filteredList = new ArrayList<>(allUserDocuments);
         } else {
             filteredList = allUserDocuments.stream()
-                    .filter(doc -> doc.getCategory().equals(category))
+                    .filter(doc -> doc.getCategory().equals(selectedCategory))
                     .collect(Collectors.toList());
         }
-        adapter.updateDocuments(filteredList);
-        updateVisibility(); 
-    }
 
-    private void sortDocuments(String sortOption) {
-        List<VaultDocument> currentlyDisplayedDocs = new ArrayList<>(adapter.getDocuments());
-
-        if (sortOption.equals(getString(R.string.sort_date_asc))) {
-            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getDateOfCreation));
-        } else if (sortOption.equals(getString(R.string.sort_date_desc))) {
-            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getDateOfCreation).reversed());
-        } else if (sortOption.equals(getString(R.string.sort_title_asc))) {
-            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle));
-        } else if (sortOption.equals(getString(R.string.sort_title_desc))) {
-            currentlyDisplayedDocs.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
+        if (selectedSort.equals(getString(R.string.sort_date_asc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getDateOfCreation));
+        } else if (selectedSort.equals(getString(R.string.sort_date_desc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getDateOfCreation).reversed());
+        } else if (selectedSort.equals(getString(R.string.sort_title_asc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getTitle));
+        } else if (selectedSort.equals(getString(R.string.sort_title_desc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
         }
-        adapter.updateDocuments(currentlyDisplayedDocs);
+
+        adapter.updateDocuments(filteredList);
+        updateVisibility();
     }
 
     public List<VaultDocument> getSelectedDocuments() {

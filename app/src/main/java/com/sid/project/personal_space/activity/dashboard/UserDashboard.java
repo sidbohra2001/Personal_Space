@@ -21,6 +21,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -57,6 +58,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -84,6 +86,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_user_dashboard);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.user_dashboard_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -257,7 +260,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
         }
 
         try {
-            String decryptedJson = CryptoUtility.decrypt(fileContent, key);
+            String decryptedJson = CryptoUtility.decryptImport(fileContent, key);
             Gson gson = new Gson();
             if (decryptedJson.trim().startsWith("[")) {
                 List<VaultDocument> importedDocuments = gson.fromJson(decryptedJson, new TypeToken<List<VaultDocument>>() {}.getType());
@@ -298,7 +301,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
             }
 
             for (VaultDocument doc : documents) {
-                doc.setDocId(UUID.randomUUID().toString());
+                doc.setDocId("DOC_"+UUID.randomUUID().toString());
                 doc.setUserId(user.getUserId());
                 doc.setDateOfModification(new Date());
                 String updatedJsonDoc = new Gson().toJson(doc);
@@ -337,7 +340,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
                 String jsonToEncrypt = new Gson().toJson(selectedDocuments);
 
                 try {
-                    String encryptedData = CryptoUtility.encrypt(jsonToEncrypt, key);
+                    String encryptedData = CryptoUtility.encryptExport(jsonToEncrypt, key);
                     saveFileToDownloads(encryptedData, key, String.valueOf(selectedDocuments.size()));
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -456,9 +459,9 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
     }
 
     private String generateRandomKey() {
-        Random random = new Random();
-        int number = random.nextInt(999999);
-        return String.format(Locale.US, "%06d", number);
+        SecureRandom random = new SecureRandom();
+        int num = random.nextInt(999999);
+        return String.format(Locale.US, "%06d", num);
     }
 
     @Override

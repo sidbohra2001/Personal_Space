@@ -101,10 +101,10 @@ If you want to remove an entry you can use the \'X\' icon</string>
     <string name="vault_instruction_click_to_select">Click on other items to select multiple</string>
     <string name="vault_no_documents_prompt">No documents found. Create or import a new document to get started.</string>
     <string name="export_dialog_note">Note: Use the above Decryption Key while importing the document.</string>
-    <string name="doc_title_helper_text">Title should be able to help you identify document without opening, eg\n
-Bank Credential - Self/Wife OR\n
+    <string name="doc_title_helper_text">Title should be able to help you identify document without opening, eg
+Bank Credential - Self/Wife OR
 Gmail Credential - Self/Wife</string>
-    <string name="doc_category_helper_text">Category should be able to help you categorize document, eg\n
+    <string name="doc_category_helper_text">Category should be able to help you categorize document, eg
 Bank OR Govt OR Personal</string>
     <string name="welcome_screen_data_warning">
         <b>1.</b> Never <b>"CLEAR DATA"</b> for this app from Phone Settings, it will <b>destroy</b> all your information on this app.\n
@@ -137,4 +137,9 @@ Bank OR Govt OR Personal</string>
     <string name="mobile_helper_text">example: 1234567890</string>
     <string name="dob_helper_text">example: 01/01/2001 (dd/mm/yyyy)</string>
     <string name="password_helper_text">At least 8 characters long\n1 Uppercase letter (A-Z)\n1 Lowercase letter(a-z)\n1 Number (0-9)\n1 Special character (#,$,!,@)</string>
+    <string name="edit_profile">EDIT PROFILE</string>
+    <string name="confirm_changes">Confirm Changes</string>
+    <string name="confirm">CONFIRM</string>
+    <string name="edit_profile_dialog_title">Edit Profile</string>
+
 </resources>

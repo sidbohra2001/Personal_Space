@@ -15,6 +15,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -58,6 +59,7 @@ public class ViewVaultDocument extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_vault_document);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.view_vault_document), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -225,7 +227,7 @@ public class ViewVaultDocument extends AppCompatActivity {
         String tempKey = generateTemporaryKey();
         try {
             String jsonDocument = new Gson().toJson(document);
-            String encryptedData = CryptoUtility.encrypt(jsonDocument, tempKey);
+            String encryptedData = CryptoUtility.encryptExport(jsonDocument, tempKey);
 
             File file = saveEncryptedDataToFile(encryptedData);
             showExportDialog(tempKey, file);
@@ -238,7 +240,7 @@ public class ViewVaultDocument extends AppCompatActivity {
 
     private String generateTemporaryKey() {
         SecureRandom random = new SecureRandom();
-        int num = random.nextInt(1000000);
+        int num = random.nextInt(999999);
         return String.format(Locale.US, "%06d", num);
     }
 
