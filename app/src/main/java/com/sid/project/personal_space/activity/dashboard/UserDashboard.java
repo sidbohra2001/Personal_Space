@@ -96,6 +96,8 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
 
         user = (User) getIntent().getSerializableExtra("user");
         cacheManager = new CacheManager(this);
+        List<User> userCaches = cacheManager.getData("user_data", new TypeToken<List<User>>() {}.getType());
+        user = userCaches.stream().filter(x -> x.getUserId().equals(user.getUserId())).findFirst().orElse(null);
 
         initializeViews();
         activityListeners();
