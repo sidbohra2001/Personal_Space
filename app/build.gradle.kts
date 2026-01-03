@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.sid.project.personal_space"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.sid.project.personal_space"
         minSdk = 29
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
         if (buildType.name == "release") {
             outputs.map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
                 .forEach { output ->
-                    output.outputFileName = "personal_space_release_v2026_1_1.apk"
+                    output.outputFileName = "personal_space_release.apk"
                 }
         }
     }
