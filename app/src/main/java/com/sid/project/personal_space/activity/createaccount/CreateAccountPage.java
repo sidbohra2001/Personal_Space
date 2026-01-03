@@ -24,6 +24,8 @@ import com.sid.project.personal_space.model.UserPassword;
 import com.sid.project.personal_space.utility.PasswordUtility;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -106,8 +108,20 @@ public class CreateAccountPage extends AppCompatActivity {
                 return;
             }
 
+            if(!email.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}")) {
+                emailEditText.setError("Email should follow format xyx@yyy.zzz");
+                emailEditText.requestFocus();
+                return;
+            }
+
             if (TextUtils.isEmpty(mobile)) {
                 mobileEditText.setError("Mobile number is required");
+                mobileEditText.requestFocus();
+                return;
+            }
+
+            if(!mobile.matches("\\d{10}")) {
+                mobileEditText.setError("Mobile number should be 10 digits");
                 mobileEditText.requestFocus();
                 return;
             }
@@ -144,9 +158,21 @@ public class CreateAccountPage extends AppCompatActivity {
                 return;
             }
 
+            if(!isValidDate(dob)) {
+                dobEditText.setError("DOB format should be: dd/MM/yyyy");
+                dobEditText.requestFocus();
+                return;
+            }
+
+            if(LocalDate.parse(dob, DateTimeFormatter.ofPattern("dd/MM/yyyy")).isAfter(LocalDate.now().minusYears(18))) {
+                Toast.makeText(this, "You must be 18+ to use this app", Toast.LENGTH_SHORT).show();
+                dobEditText.requestFocus();
+                return;
+            }
+
             new AlertDialog.Builder(this)
                     .setTitle("Confirm Account Creation")
-                    .setMessage("Username: " + username + "\nEmail: " + email + "\nMobile: " + mobile)
+                    .setMessage("Username: " + username + "\nEmail: " + email + "\nMobile: " + mobile + "\nDOB: "+dob)
                     .setPositiveButton("CONFIRM", (dialog, which) -> {
                         User user = new User("USER_"+UUID.randomUUID().toString(), username, email, mobile, selectedDate.getTime());
                         UserPassword userPassword = new UserPassword(user.getUserId(), PasswordUtility.hashPassword(password));
@@ -179,5 +205,15 @@ public class CreateAccountPage extends AppCompatActivity {
                     .show();
 
         });
+    }
+
+    private boolean isValidDate(String dateStr) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.US);
+        try {
+            LocalDate.parse(dateStr, formatter);
+            return true;
+        } catch (java.time.format.DateTimeParseException e) {
+            return false;
+        }
     }
 }

@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.biometric.BiometricPrompt;
@@ -22,6 +23,8 @@ import com.sid.project.personal_space.model.User;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -114,10 +117,12 @@ public class ProfileFragment extends Fragment {
         confirmButton = dialogView.findViewById(R.id.confirm_button);
         cancelButton = dialogView.findViewById(R.id.cancel_button);
 
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+
         newNameView.setText(user.getName());
         newEmailView.setText(user.getEmail());
         newPhoneView.setText(user.getMobile());
-        newDobView.setText(String.valueOf(user.getDob()));
+        newDobView.setText(sdf.format(user.getDob()));
 
         newDobView.setOnClickListener(v -> {
             final Calendar calendar = Calendar.getInstance();
@@ -130,7 +135,6 @@ public class ProfileFragment extends Fragment {
                     (view, year1, monthOfYear, dayOfMonth) -> {
                         selectedDate = Calendar.getInstance();
                         selectedDate.set(year1, monthOfYear, dayOfMonth);
-                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         newDobView.setText(sdf.format(selectedDate.getTime()));
                     },
                     year, month, day);
@@ -153,6 +157,23 @@ public class ProfileFragment extends Fragment {
         String email = newEmailView.getText().toString().trim();
         String mobile = newPhoneView.getText().toString().trim();
         String dob = newDobView.getText().toString().trim();
+
+        if(LocalDate.parse(dob, DateTimeFormatter.ofPattern("dd/MM/yyyy")).isAfter(LocalDate.now().minusYears(18))) {
+            Toast.makeText(requireContext(), "You must be 18+ to use this app", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if(!email.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}")) {
+            newEmailView.setError("Email should follow format xyx@yyy.zzz");
+            newEmailView.requestFocus();
+            return;
+        }
+
+        if(!mobile.matches("\\d{10}")) {
+            newPhoneView.setError("Mobile number should be 10 digits");
+            newPhoneView.requestFocus();
+            return;
+        }
 
         Executor executor = ContextCompat.getMainExecutor(requireContext());
         BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
