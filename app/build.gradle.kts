@@ -10,8 +10,8 @@ android {
         applicationId = "com.sid.project.personal_space"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = generateVersionCode()
+        versionName = versionCode.toString()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -39,6 +39,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+private fun generateVersionCode(): Int {
+    return (System.currentTimeMillis() / 1000).toInt()
 }
 
 dependencies {
