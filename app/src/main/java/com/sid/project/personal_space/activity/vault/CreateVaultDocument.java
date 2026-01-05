@@ -28,6 +28,7 @@ import com.sid.project.personal_space.activity.dashboard.UserDashboard;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
@@ -89,7 +90,7 @@ public class CreateVaultDocument extends AppCompatActivity {
         List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
 
         if (encryptedDocs != null && currentUser != null) {
-            Gson gson = new Gson();
+            Gson gson = GsonProvider.getInstance();
             for (String encryptedDoc : encryptedDocs) {
                 try {
                     // Decrypt each document
@@ -199,7 +200,7 @@ public class CreateVaultDocument extends AppCompatActivity {
         VaultDocument document = new VaultDocument(docId, currentUser.getUserId(), title, category.toUpperCase(), data, now);
 
         try {
-            String jsonDocument = new Gson().toJson(document);
+            String jsonDocument = GsonProvider.getInstance().toJson(document);
             String encryptedDocument = CryptoUtility.encrypt(jsonDocument, currentUser.getUserId());
 
             List<String> vaultDocuments = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());

@@ -22,6 +22,7 @@ import com.sid.project.personal_space.adapter.VaultAdapter;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
@@ -116,7 +117,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
             return;
         }
 
-        Gson gson = new Gson();
+        Gson gson = GsonProvider.getInstance();
 
         for (String encryptedDoc : encryptedDocs) {
             try {
@@ -243,7 +244,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
         encryptedDocs.removeIf(encryptedDoc -> {
             try {
                 String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
-                VaultDocument doc = new Gson().fromJson(jsonDoc, VaultDocument.class);
+                VaultDocument doc = GsonProvider.getInstance().fromJson(jsonDoc, VaultDocument.class);
                 return doc != null && docIdsToDelete.contains(doc.getDocId());
             } catch (Exception e) {
                 return false;

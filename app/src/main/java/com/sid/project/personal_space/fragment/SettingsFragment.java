@@ -25,6 +25,8 @@ import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.UserPassword;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
+import com.sid.project.personal_space.utility.CryptoUtility;
 import com.sid.project.personal_space.utility.PasswordUtility;
 
 import java.util.List;
@@ -281,8 +283,8 @@ public class SettingsFragment extends Fragment {
         if (encryptedDocs != null) {
             encryptedDocs.removeIf(encryptedDoc -> {
                 try {
-                    String jsonDoc = new Gson().fromJson(encryptedDoc, String.class);
-                    VaultDocument doc = new Gson().fromJson(jsonDoc, VaultDocument.class);
+                    String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
+                    VaultDocument doc = GsonProvider.getInstance().fromJson(jsonDoc, VaultDocument.class);
                     return doc != null && doc.getUserId().equals(currentUser.getUserId());
                 } catch (Exception e) {
                     return false;

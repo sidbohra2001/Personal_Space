@@ -36,6 +36,7 @@ import com.sid.project.personal_space.adapter.VaultViewAdapter;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.io.File;
@@ -115,7 +116,7 @@ public class ViewVaultDocument extends AppCompatActivity {
             return;
         }
 
-        Gson gson = new Gson();
+        Gson gson = GsonProvider.getInstance();
         for (String encryptedDoc : encryptedDocs) {
             try {
                 String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
@@ -168,7 +169,7 @@ public class ViewVaultDocument extends AppCompatActivity {
             encryptedDocs.removeIf(encryptedDoc -> {
                 try {
                     String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
-                    VaultDocument doc = new Gson().fromJson(jsonDoc, VaultDocument.class);
+                    VaultDocument doc = GsonProvider.getInstance().fromJson(jsonDoc, VaultDocument.class);
                     return doc != null && doc.getDocId().equals(document.getDocId());
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -226,7 +227,7 @@ public class ViewVaultDocument extends AppCompatActivity {
     private void exportDocument() {
         String tempKey = generateTemporaryKey();
         try {
-            String jsonDocument = new Gson().toJson(document);
+            String jsonDocument = GsonProvider.getInstance().toJson(document);
             String encryptedData = CryptoUtility.encryptExport(jsonDocument, tempKey);
 
             File file = saveEncryptedDataToFile(encryptedData);

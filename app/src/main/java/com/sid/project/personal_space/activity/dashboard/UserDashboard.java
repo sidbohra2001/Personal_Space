@@ -49,6 +49,7 @@ import com.sid.project.personal_space.fragment.SettingsFragment;
 import com.sid.project.personal_space.fragment.VaultFragment;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.io.BufferedReader;
@@ -263,7 +264,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
 
         try {
             String decryptedJson = CryptoUtility.decryptImport(fileContent, key);
-            Gson gson = new Gson();
+            Gson gson = GsonProvider.getInstance();
             if (decryptedJson.trim().startsWith("[")) {
                 List<VaultDocument> importedDocuments = gson.fromJson(decryptedJson, new TypeToken<List<VaultDocument>>() {}.getType());
                 saveDocuments(importedDocuments);
@@ -306,7 +307,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
                 doc.setDocId("DOC_"+UUID.randomUUID().toString());
                 doc.setUserId(user.getUserId());
                 doc.setDateOfModification(new Date());
-                String updatedJsonDoc = new Gson().toJson(doc);
+                String updatedJsonDoc = GsonProvider.getInstance().toJson(doc);
                 String encryptedDoc = CryptoUtility.encrypt(updatedJsonDoc, user.getUserId());
                 encryptedDocs.add(encryptedDoc);
             }
@@ -339,7 +340,7 @@ public class UserDashboard extends AppCompatActivity implements VaultFragment.Se
             public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
                 super.onAuthenticationSucceeded(result);
                 String key = generateRandomKey();
-                String jsonToEncrypt = new Gson().toJson(selectedDocuments);
+                String jsonToEncrypt = GsonProvider.getInstance().toJson(selectedDocuments);
 
                 try {
                     String encryptedData = CryptoUtility.encryptExport(jsonToEncrypt, key);

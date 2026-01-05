@@ -26,6 +26,7 @@ import com.sid.project.personal_space.R;
 import com.sid.project.personal_space.cache.CacheManager;
 import com.sid.project.personal_space.model.User;
 import com.sid.project.personal_space.model.VaultDocument;
+import com.sid.project.personal_space.util.GsonProvider;
 import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
@@ -95,7 +96,7 @@ public class EditVaultDocument extends AppCompatActivity {
         List<String> encryptedDocs = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
 
         if (encryptedDocs != null && currentUser != null) {
-            Gson gson = new Gson();
+            Gson gson = GsonProvider.getInstance();
             for (String encryptedDoc : encryptedDocs) {
                 try {
                     String jsonDoc = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
@@ -195,7 +196,7 @@ public class EditVaultDocument extends AppCompatActivity {
         documentToEdit.setDateOfModification(new Date());
 
         try {
-            String jsonDocument = new Gson().toJson(documentToEdit);
+            String jsonDocument = GsonProvider.getInstance().toJson(documentToEdit);
             String encryptedDocument = CryptoUtility.encrypt(jsonDocument, currentUser.getUserId());
 
             List<String> vaultDocuments = cacheManager.getData("vault_documents", new TypeToken<List<String>>() {}.getType());
@@ -208,7 +209,7 @@ public class EditVaultDocument extends AppCompatActivity {
                 String encryptedDoc = vaultDocuments.get(i);
                 try {
                     String docJson = CryptoUtility.decrypt(encryptedDoc, currentUser.getUserId());
-                    VaultDocument doc = new Gson().fromJson(docJson, VaultDocument.class);
+                    VaultDocument doc = GsonProvider.getInstance().fromJson(docJson, VaultDocument.class);
                     if (doc.getDocId().equals(documentToEdit.getDocId())) {
                         vaultDocuments.set(i, encryptedDocument);
                         break;

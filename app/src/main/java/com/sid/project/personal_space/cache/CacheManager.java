@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
+import com.sid.project.personal_space.util.GsonProvider;
 
 import java.lang.reflect.Type;
 
@@ -22,7 +23,7 @@ public class CacheManager {
                 PREF_NAME,
                 Context.MODE_PRIVATE
         );
-        gson = new Gson();
+        gson = GsonProvider.getInstance();
     }
 
     /**
