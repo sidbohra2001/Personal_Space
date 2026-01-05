@@ -71,6 +71,8 @@ Sign In Now</string>
     <string name="sort_date_desc">Creation Date (Desc)</string>
     <string name="sort_title_asc">Title (A-Z)</string>
     <string name="sort_title_desc">Title (Z-A)</string>
+    <string name="sort_mod_date_asc">Modification Date (Asc)</string>
+    <string name="sort_mod_date_desc">Modification Date (Desc)</string>
     <string name="view_document_title">View Document</string>
     <string name="doc_id_label">Document ID:</string>
     <string name="key_header">Key</string>

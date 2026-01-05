@@ -27,7 +27,8 @@ import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -142,7 +143,7 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     }
 
     private void setupFilterSpinner() {
-        Set<String> categories = new HashSet<>();
+        Set<String> categories = new LinkedHashSet<>();
         categories.add(getString(R.string.all_categories));
         for (VaultDocument doc : allUserDocuments) {
             categories.add(doc.getCategory());
@@ -155,11 +156,13 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
     }
 
     private void setupSortSpinner() {
-        List<String> sortOptions = new ArrayList<>();
-        sortOptions.add(getString(R.string.sort_date_asc));
-        sortOptions.add(getString(R.string.sort_date_desc));
+        List<String> sortOptions = new LinkedList<>();
         sortOptions.add(getString(R.string.sort_title_asc));
         sortOptions.add(getString(R.string.sort_title_desc));
+        sortOptions.add(getString(R.string.sort_date_asc));
+        sortOptions.add(getString(R.string.sort_date_desc));
+        sortOptions.add(getString(R.string.sort_mod_date_asc));
+        sortOptions.add(getString(R.string.sort_mod_date_desc));
 
         ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_dropdown_item_1line, sortOptions);
         sortSpinner.setAdapter(sortAdapter);
@@ -189,6 +192,10 @@ public class VaultFragment extends Fragment implements VaultAdapter.SelectionLis
             filteredList.sort(Comparator.comparing(VaultDocument::getTitle));
         } else if (selectedSort.equals(getString(R.string.sort_title_desc))) {
             filteredList.sort(Comparator.comparing(VaultDocument::getTitle).reversed());
+        } else if (selectedSort.equals(getString(R.string.sort_mod_date_asc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getDateOfModification));
+        } else if (selectedSort.equals(getString(R.string.sort_mod_date_desc))) {
+            filteredList.sort(Comparator.comparing(VaultDocument::getDateOfModification).reversed());
         }
 
         adapter.updateDocuments(filteredList);
