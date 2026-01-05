@@ -1,67 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:backgroundTint="@color/slate_card_background"
+    app:cardCornerRadius="8dp"
     android:layout_marginTop="8dp">
 
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.App.TextInputLayout"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_margin="5dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:hint="@string/key_hint"
-        android:textColorHint="@color/slate_text_secondary">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/key_edit_text"
-            android:layout_width="match_parent"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.App.TextInputLayout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:inputType="textCapCharacters"
-            android:textColor="@color/slate_text_primary" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_weight="1"
+            android:hint="@string/key_hint"
+            android:textColorHint="@color/slate_text_secondary">
 
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.App.TextInputLayout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_weight="2.5"
-        android:hint="@string/value_hint"
-        android:textColorHint="@color/slate_text_secondary">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/key_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:textColor="@color/slate_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/value_edit_text"
-            android:layout_width="match_parent"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.App.TextInputLayout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/slate_text_primary" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginStart="8dp"
+            android:layout_weight="2.5"
+            android:hint="@string/value_hint"
+            android:textColorHint="@color/slate_text_secondary">
 
-    <ImageButton
-        android:id="@+id/move_up_button"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_arrow_up"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        app:tint="@color/slate_text_primary" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/value_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/slate_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <ImageButton
-        android:id="@+id/move_down_button"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_arrow_down"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        app:tint="@color/slate_text_primary" />
+        <ImageButton
+            android:id="@+id/move_up_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_up"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/slate_text_primary" />
 
-    <ImageButton
-        android:id="@+id/remove_pair_button"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="5dp"
-        android:src="@drawable/ic_delete"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        app:tint="@color/red_800" />
+        <ImageButton
+            android:id="@+id/move_down_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_down"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/slate_text_primary" />
 
-</LinearLayout>
+        <ImageButton
+            android:id="@+id/remove_pair_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="5dp"
+            android:src="@drawable/ic_delete"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/red_800" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

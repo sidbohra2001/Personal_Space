@@ -12,7 +12,6 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -52,7 +51,6 @@ public class CreateVaultDocument extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_vault_document);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.create_vault_document_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -65,7 +63,27 @@ public class CreateVaultDocument extends AppCompatActivity {
 
         initializeViews();
         setupCategorySpinner();
-        addPairButton.setOnClickListener(v -> addKeyValuePairView(null, null));
+
+        // Add initial empty row
+        addKeyValuePairView(null, null);
+
+        addPairButton.setOnClickListener(v -> {
+            if (keyValuePairContainer.getChildCount() > 0) {
+                View lastView = keyValuePairContainer.getChildAt(keyValuePairContainer.getChildCount() - 1);
+                TextInputEditText keyEditText = lastView.findViewById(R.id.key_edit_text);
+                TextInputEditText valueEditText = lastView.findViewById(R.id.value_edit_text);
+                String key = keyEditText.getText().toString().trim();
+                String value = valueEditText.getText().toString().trim();
+
+                if (key.isEmpty() || value.isEmpty()) {
+                    Toast.makeText(CreateVaultDocument.this, "Previous Key-Value pair needs to be filled first", Toast.LENGTH_SHORT).show();
+                } else {
+                    addKeyValuePairView(null, null);
+                }
+            } else {
+                addKeyValuePairView(null, null);
+            }
+        });
         resetButton.setOnClickListener(v -> showResetConfirmationDialog());
         saveButton.setOnClickListener(v -> saveDocument());
         updateMoveButtons();
@@ -130,10 +148,10 @@ public class CreateVaultDocument extends AppCompatActivity {
 
         removePairButton.setOnClickListener(v -> {
             keyValuePairContainer.removeView(view);
-            updateMoveButtons();
             if (keyValuePairContainer.getChildCount() == 0) {
                 addKeyValuePairView(null, null);
             }
+            updateMoveButtons();
         });
 
         moveUpButton.setOnClickListener(v -> {

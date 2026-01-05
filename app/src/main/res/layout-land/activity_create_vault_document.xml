@@ -94,8 +94,6 @@
                 android:layout_marginTop="@dimen/create_vault_doc_key_value_container_margin_top"
                 android:orientation="vertical">
 
-                <include layout="@layout/layout_key_value_pair" />
-
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton

@@ -12,7 +12,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -50,7 +49,6 @@ public class EditVaultDocument extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_vault_document); // Reusing the same layout
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.create_vault_document_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -66,9 +64,22 @@ public class EditVaultDocument extends AppCompatActivity {
         setupCategorySpinner();
         prefillData();
 
-        addPairButton.setOnClickListener(v -> addKeyValuePairView(null, null));
-        saveButton.setOnClickListener(v -> saveChanges());
+        addPairButton.setOnClickListener(v -> {
+            if (keyValuePairContainer.getChildCount() > 0) {
+                View lastView = keyValuePairContainer.getChildAt(keyValuePairContainer.getChildCount() - 1);
+                TextInputEditText keyEditText = lastView.findViewById(R.id.key_edit_text);
+                String key = keyEditText.getText().toString().trim();
 
+                if (key.isEmpty()) {
+                    Toast.makeText(EditVaultDocument.this, "Previous Key needs to be filled first", Toast.LENGTH_SHORT).show();
+                } else {
+                    addKeyValuePairView(null, null);
+                }
+            } else {
+                addKeyValuePairView(null, null);
+            }
+        });
+        saveButton.setOnClickListener(v -> saveChanges());
         updateMoveButtons();
     }
 
@@ -166,7 +177,7 @@ public class EditVaultDocument extends AppCompatActivity {
 
         if (key != null) {
             keyEditText.setText(key);
-            keyEditText.setEnabled(false); // Key is not editable
+            // Key is not editable in edit mode
         }
         if (value != null) {
             valueEditText.setText(value);
