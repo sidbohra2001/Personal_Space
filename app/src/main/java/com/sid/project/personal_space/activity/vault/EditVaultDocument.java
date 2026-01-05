@@ -31,8 +31,8 @@ import com.sid.project.personal_space.utility.CryptoUtility;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -68,6 +68,8 @@ public class EditVaultDocument extends AppCompatActivity {
 
         addPairButton.setOnClickListener(v -> addKeyValuePairView(null, null));
         saveButton.setOnClickListener(v -> saveChanges());
+
+        updateMoveButtons();
     }
 
     private void initializeViews() {
@@ -84,7 +86,6 @@ public class EditVaultDocument extends AppCompatActivity {
 
         // Hide the reset and remove buttons as they are not needed in this context
         findViewById(R.id.reset_button).setVisibility(View.GONE);
-        findViewById(R.id.remove_pair_button).setVisibility(View.GONE);
     }
 
     private void setupCategorySpinner() {
@@ -134,11 +135,32 @@ public class EditVaultDocument extends AppCompatActivity {
         TextInputEditText keyEditText = view.findViewById(R.id.key_edit_text);
         TextInputEditText valueEditText = view.findViewById(R.id.value_edit_text);
         ImageButton removePairButton = view.findViewById(R.id.remove_pair_button);
+        ImageButton moveUpButton = view.findViewById(R.id.move_up_button);
+        ImageButton moveDownButton = view.findViewById(R.id.move_down_button);
 
         removePairButton.setOnClickListener(v -> {
             keyValuePairContainer.removeView(view);
+            updateMoveButtons();
             if (keyValuePairContainer.getChildCount() == 0) {
                 addKeyValuePairView(null, null);
+            }
+        });
+
+        moveUpButton.setOnClickListener(v -> {
+            int index = keyValuePairContainer.indexOfChild(view);
+            if (index > 0) {
+                keyValuePairContainer.removeViewAt(index);
+                keyValuePairContainer.addView(view, index - 1);
+                updateMoveButtons();
+            }
+        });
+
+        moveDownButton.setOnClickListener(v -> {
+            int index = keyValuePairContainer.indexOfChild(view);
+            if (index < keyValuePairContainer.getChildCount() - 1) {
+                keyValuePairContainer.removeViewAt(index);
+                keyValuePairContainer.addView(view, index + 1);
+                updateMoveButtons();
             }
         });
 
@@ -151,6 +173,17 @@ public class EditVaultDocument extends AppCompatActivity {
         }
 
         keyValuePairContainer.addView(view);
+        updateMoveButtons();
+    }
+
+    private void updateMoveButtons() {
+        for (int i = 0; i < keyValuePairContainer.getChildCount(); i++) {
+            View child = keyValuePairContainer.getChildAt(i);
+            ImageButton moveUpButton = child.findViewById(R.id.move_up_button);
+            ImageButton moveDownButton = child.findViewById(R.id.move_down_button);
+            moveUpButton.setVisibility(i == 0 ? View.GONE : View.VISIBLE);
+            moveDownButton.setVisibility(i == keyValuePairContainer.getChildCount() - 1 ? View.GONE : View.VISIBLE);
+        }
     }
 
     private void saveChanges() {
@@ -162,7 +195,7 @@ public class EditVaultDocument extends AppCompatActivity {
             return;
         }
 
-        Map<String, String> finalData = new HashMap<>();
+        Map<String, String> finalData = new LinkedHashMap<>();
         for (int i = 0; i < keyValuePairContainer.getChildCount(); i++) {
             View view = keyValuePairContainer.getChildAt(i);
             TextInputEditText keyEditText = view.findViewById(R.id.key_edit_text);

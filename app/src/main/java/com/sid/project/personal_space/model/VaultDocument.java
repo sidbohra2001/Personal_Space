@@ -2,6 +2,7 @@ package com.sid.project.personal_space.model;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class VaultDocument implements Serializable {
@@ -18,7 +19,7 @@ public class VaultDocument implements Serializable {
         this.userId = userId;
         this.title = title;
         this.category = category;
-        this.data = data;
+        this.data = new LinkedHashMap<>(data);
         this.dateOfCreation = dateOfCreation;
         this.dateOfModification = dateOfCreation; // Initially same as creation date
     }
